@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifq (رفق) — Care Today .. Comfort Tomorrow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rifqSage: '#5E715A',
+            rifqSageDark: '#4B5B47',
+            rifqSageSoft: '#EEF2EC',
+            rifqTan: '#D0A97E',
+            rifqTanSoft: '#F6ECE0',
+            rifqBg: '#FAF9F6',
+            rifqCard: '#FFFFFF',
+            rifqBorder: '#E7E2D8',
+            rifqRed: '#C83E3B',
+            rifqRedDark: '#A8302E',
+            rifqRedSoft: '#FCEAEA',
+            rifqText: '#1F2421',
+            rifqMuted: '#68706A'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'system-ui', 'sans-serif'],
+            arabic: ['Cairo', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #FAF9F6;
+      color: #1F2421;
+      font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body[dir="rtl"] {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Full-screen organic background waves matching Rifq visual aesthetic */
+    .rifq-canvas {
+      background:
+        radial-gradient(circle at 6% 8%, rgba(94, 113, 90, 0.08) 0%, transparent 36%),
+        radial-gradient(circle at 94% 12%, rgba(208, 169, 126, 0.14) 0%, transparent 38%),
+        #FAF9F6;
+    }
+
+    /* Accessibility scaling modes from Settings */
+    body.font-large { font-size: 1.125rem; }
+    body.font-xlarge { font-size: 1.25rem; }
+    body.high-contrast {
+      background-color: #FFFFFF !important;
+      color: #000000 !important;
+    }
+    body.high-contrast .bg-white,
+    body.high-contrast .bg-rifqCard {
+      border-color: #1F2421 !important;
+      border-width: 2px !important;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 0.28; }
+      100% { transform: scale(0.95); opacity: 0.75; }
+    }
+    .sos-pulse {
+      animation: pulseRing 2s infinite ease-in-out;
+    }
+
+    @keyframes waveBar {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+    .rec-bar {
+      animation: waveBar 0.8s infinite ease-in-out;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="rifq-canvas min-h-screen w-screen flex flex-col antialiased selection:bg-rifqSage selection:text-white">
+
+  <!-- FULL-SCREEN TOP HEADER BAR (No Phone Mockup Frame) -->
+  <header class="sticky top-0 z-40 w-full bg-[#FAF9F6]/95 backdrop-blur-md border-b border-rifqBorder">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-start group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-white border border-rifqBorder shadow-xs flex items-center justify-center shrink-0 group-hover:border-rifqSage/40 transition">
+          <!-- Custom Rifq Logo: Two embracing figures in sage green & warm tan around a 4-pane house -->
+          <svg viewBox="0 0 88 88" class="w-9 h-9" aria-label="Rifq Logo">
+            <circle cx="29" cy="19" r="7.5" fill="#5E715A" />
+            <path d="M16 64 C15 44, 22 30, 36 30 C45 30, 52 35, 55 42 C47 38, 36 39, 31 49 C27 56, 32 65, 42 70 C30 69, 18 67, 16 64 Z" fill="#5E715A" />
+            <circle cx="59" cy="20" r="7.5" fill="#D0A97E" />
+            <path d="M72 65 C73 45, 66 31, 52 31 C43 31, 36 36, 33 43 C41 39, 52 40, 57 50 C61 57, 56 66, 46 71 C58 70, 70 68, 72 65 Z" fill="#D0A97E" />
+            <path d="M33 51 L44 41 L55 51" stroke="#5E715A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <rect x="37" y="51.5" width="6" height="5.5" rx="1" fill="#D0A97E" />
+            <rect x="45" y="51.5" width="6" height="5.5" rx="1" fill="#D0A97E" />
+            <rect x="37" y="58.5" width="6" height="5.5" rx="1" fill="#D0A97E" />
+            <rect x="45" y="58.5" width="6" height="5.5" rx="1" fill="#D0A97E" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="headerBrandTitle" class="text-2xl font-extrabold text-rifqSage tracking-tight">Rifq</span>
+            <span id="headerUserBadge" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rifqSageSoft text-rifqSage border border-rifqSage/15"></span>
+          </div>
+          <p id="headerTagline" class="text-xs font-medium text-rifqMuted">Care Today .. Comfort Tomorrow</p>
+        </div>
+      </button>
+
+      <!-- Right Controls: Quick Emergency 997/SOS + Language Toggle -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Quick SOS Trigger in Top Bar -->
+        <button onclick="navigateTo('sos')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rifqRed hover:bg-rifqRedDark text-white text-xs sm:text-sm font-bold shadow-xs transition">
+          <span>🆘</span>
+          <span id="topSosLabel">SOS Emergency</span>
+        </button>
+
+        <!-- Prominent English / عربي Language Toggle Pill -->
+        <div class="inline-flex items-center bg-white rounded-full p-1 border border-rifqBorder shadow-xs" role="group" aria-label="Language Switcher">
+          <span class="px-2 text-rifqMuted" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </span>
+          <button id="btnLangEn" onclick="setLanguage('en')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-rifqSage text-white">
+            English
+          </button>
+          <button id="btnLangAr" onclick="setLanguage('ar')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition text-rifqText hover:bg-rifqBg">
+            عربي
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Navigation Ribbon (All Screens Accessible Directly) -->
+    <nav class="w-full border-t border-rifqBorder/70 bg-white/75">
+      <div id="topScreenNav" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+    </nav>
+  </header>
+
+  <!-- MAIN FULL-SCREEN VIEWPORT CONTENT (100% Width & Height, No Phone Frame) -->
+  <main id="appViewport" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col justify-between relative">
+    <!-- Dynamic Screen View Injected Here -->
+  </main>
+
+  <!-- FULL-SCREEN BOTTOM NAVIGATION BAR -->
+  <footer id="bottomNavBar" class="sticky bottom-0 z-30 w-full bg-white/95 backdrop-blur-md border-t border-rifqBorder">
+    <div id="bottomNavInner" class="max-w-3xl mx-auto px-4 py-2.5 grid grid-cols-5 gap-1 text-center"></div>
+  </footer>
+
+  <!-- GLOBAL NOTIFICATION / FEEDBACK TOAST -->
+  <div id="globalToast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-rifqText text-white text-sm font-semibold shadow-xl border border-white/10">
+    <span id="globalToastIcon">✓</span>
+    <span id="globalToastMsg"></span>
+  </div>
+
+  <!-- PRIVACY POLICY / DETAILS MODAL -->
+  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4" onclick="closeModalBackdrop(event)">
+    <div id="appModalCard" class="bg-white rounded-3xl border border-rifqBorder max-w-xl w-full p-6 sm:p-7 shadow-2xl space-y-4"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       RIFQ FULL-SCREEN INTERACTIVE APPLICATION
+       - Zero phone bezels/frames (renders directly full-screen)
+       - Dynamic Elderly User Name captured from user input (no hardcoded Fatima)
+       - Add & Delete Medications
+       - Rich Messages: Delete sent message, Send images, Record & play voice notes
+       - Emergency SOS: Dispatches to Linked Family + Attending Doctor + Saudi Ambulance (997)
+       - Functional Settings screen + full English (LTR) & Arabic (RTL) translation
+       ========================================================================= */
+
+    const STORAGE_KEY = 'rifq_app_state_v2';
+
+    const DEFAULT_STATE = {
+      lang: 'en',
+      currentScreen: 'splash', // splash | login | register | otp | home | alert | medications | appointments | tasks | messages | sos | family | settings
+      userName: '',            // Empty initially until entered by user (or edited in Settings/Home)
+      userPhone: '',
+      userEmail: '',
+      userRole: 'elderly',
+      fontSize: 'normal',      // normal | large | xlarge
+      highContrast: false,
+      voiceReadout: true,
+      notifyMeds: true,
+      notifyAppts: true,
+      notifyFamilyMissed: true,
+      sosContactsEnabled: {
+        family: true,
+        doctor: true,
+        ambulance997: true
+      },
+      // Medications list (starts empty or user-managed; user can add & delete freely)
+      medications: [],
+      activeAlertMedId: null,
+      // Appointments list
+      appointments: [
+        {
+          id: 'appt_1',
+          titleEn: 'General Checkup',
+          titleAr: 'فحص طبي عام',
+          doctorEn: 'Dr. Ahmed Al-Mansoor',
+          doctorAr: 'د. أحمد المنصور',
+          placeEn: 'King Abdulaziz Hospital',
+          placeAr: 'مستشفى الملك عبدالعزيز',
+          date: '2026-10-27',
+          time: '10:00 AM',
+          notesEn: 'Bring morning blood pressure log',
+          notesAr: 'إحضار سجل قياس الضغط الصباحي'
+        },
+        {
+          id: 'appt_2',
+          titleEn: 'Follow-up Consultation',
+          titleAr: 'استشارة متابعة',
+          doctorEn: 'Dr. Sara Al-Ghamdi',
+          doctorAr: 'د. سارة الغامدي',
+          placeEn: 'Al-Qunfudah Care Center',
+          placeAr: 'مركز القنفذة للرعاية الصحية',
+          date: '2026-10-29',
+          time: '09:00 AM',
+          notesEn: 'Routine lab check',
+          notesAr: 'فحص مخبري دوري'
+        }
+      ],
+      // Daily tasks list
+      tasks: [
+        { id: 'task_1', titleEn: 'Drink water', titleAr: 'شرب الماء', done: true },
+        { id: 'task_2', titleEn: 'Take morning medication', titleAr: 'تناول الدواء الصباحي', done: true },
+        { id: 'task_3', titleEn: 'Walk for 15 minutes', titleAr: 'المشي لمدة 15 دقيقة', done: false },
+        { id: 'task_4', titleEn: 'Read a book', titleAr: 'قراءة كتاب', done: false }
+      ],
+      // Chat threads supporting text, image, voice note, and message deletion
+      threads: [
+        {
+          id: 'family',
+          nameEn: 'Family Group',
+          nameAr: 'العائلة',
+          roleEn: 'Linked Family Members',
+          roleAr: 'أفراد الأسرة المرتبطون',
+          avatar: '👩🏽',
+          messages: [
+            {
+              id: 'm_101',
+              sender: 'them',
+              type: 'text',
+              textEn: 'Good morning! How are you feeling today?',
+              textAr: 'صباح الخير! كيف حالك اليوم؟',
+              time: '09:12 AM',
+              deleted: false
+            }
+          ]
+        },
+        {
+          id: 'care_center',
+          nameEn: 'Care Center',
+          nameAr: 'مركز الرعاية',
+          roleEn: 'Health Coordination',
+          roleAr: 'تنسيق الرعاية الصحية',
+          avatar: '🏥',
+          messages: [
+            {
+              id: 'm_102',
+              sender: 'them',
+              type: 'text',
+              textEn: 'Reminder: Your next appointment is scheduled at 10:00 AM.',
+              textAr: 'تذكير: موعدك القادم مجدول الساعة 10:00 صباحاً.',
+              time: 'Yesterday',
+              deleted: false
+            }
+          ]
+        },
+        {
+          id: 'dr_ahmed',
+          nameEn: 'Dr. Ahmed',
+          nameAr: 'د. أحمد',
+          roleEn: 'Attending Physician',
+          roleAr: 'الطبيب المعالج',
+          avatar: '🩺',
+          messages: [
+            {
+              id: 'm_103',
+              sender: 'them',
+              type: 'text',
+              textEn: 'Your lab results look stable. Keep taking your prescribed vitamins.',
+              textAr: 'نتائج التحاليل مستقرة ولله الحمد. استمر على الفيتامينات الموصوفة.',
+              time: 'Tue',
+              deleted: false
+            }
+          ]
+        }
+      ],
+      activeThreadId: 'family',
+      sosState: {
+        status: 'idle', // idle | sending | dispatched | responding
+        requestId: null,
+        timestamp: null
+      }
+    };
+
+    let state = loadState();
+
+    // Ephemeral UI variables (forms, audio recording)
+    let uiTemp = {
+      loginName: '',
+      loginIdentifier: '',
+      loginPassword: '',
+      showLoginPass: false,
+      regName: '',
+      regPhone: '',
+      regEmail: '',
+      regPassword: '',
+      otp: ['', '', '', ''],
+      showAddMedModal: false,
+      newMedName: '',
+      newMedDosage: '',
+      newMedTime: '08:00',
+      newMedCategory: 'pill',
+      newMedPhoto: null,
+      showAddApptModal: false,
+      newApptTitle: '',
+      newApptDoctor: '',
+      newApptPlace: '',
+      newApptDate: '2026-11-02',
+      newApptTime: '10:30 AM',
+      newApptNotes: '',
+      newTaskInput: '',
+      chatDraft: '',
+      isRecordingVoice: false,
+      recordingSeconds: 0,
+      recordingTimer: null,
+      mediaRecorder: null,
+      recordedChunks: [],
+      playingAudioId: null,
+      activeAudioEl: null
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            sosContactsEnabled: { ...DEFAULT_STATE.sosContactsEnabled, ...(parsed.sosContactsEnabled || {}) },
+            sosState: { status: 'idle', requestId: null, timestamp: null }
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getDisplayUserName() {
+      const clean = (state.userName || '').trim();
+      if (clean) return clean;
+      return state.lang === 'ar' ? 'ضيف رفق (أدخل اسمك)' : 'Rifq User (Enter Name)';
+    }
+
+    function showToast(msgEn, msgAr, icon = '✓') {
+      const toast = document.getElementById('globalToast');
+      const msgEl = document.getElementById('globalToastMsg');
+      const iconEl = document.getElementById('globalToastIcon');
+      msgEl.textContent = state.lang === 'ar' ? msgAr : msgEn;
+      iconEl.textContent = icon;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    /* =========================================================================
+       NAVIGATION & LANGUAGE / ACCESSIBILITY CONTROLS
+       ========================================================================= */
+
+    const NAV_ITEMS = [
+      { id: 'splash', en: 'Welcome', ar: 'البداية', icon: '🌿' },
+      { id: 'login', en: 'Login', ar: 'الدخول', icon: '🔐' },
+      { id: 'register', en: 'Register', ar: 'إنشاء حساب', icon: '📝' },
+      { id: 'otp', en: 'OTP Verify', ar: 'رمز التحقق', icon: '🔢' },
+      { id: 'home', en: 'Elderly Home', ar: 'الرئيسية', icon: '🏠' },
+      { id: 'medications', en: 'Medications', ar: 'الأدوية', icon: '💊' },
+      { id: 'alert', en: 'Med Alert', ar: 'تنبيه الدواء', icon: '🔔' },
+      { id: 'appointments', en: 'Appointments', ar: 'المواعيد', icon: '📅' },
+      { id: 'tasks', en: 'Daily Tasks', ar: 'المهام اليومية', icon: '✅' },
+      { id: 'messages', en: 'Messages', ar: 'الرسائل', icon: '💬' },
+      { id: 'sos', en: 'Emergency SOS', ar: 'الطوارئ', icon: '🆘' },
+      { id: 'family', en: 'Family Dashboard', ar: 'لوحة الأسرة', icon: '👥' },
+      { id: 'settings', en: 'Settings', ar: 'الإعدادات', icon: '⚙️' }
+    ];
+
+    function navigateTo(screenId) {
+      if (uiTemp.isRecordingVoice) stopVoiceRecording(false);
+      state.currentScreen = screenId;
+      saveState();
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      saveState();
+      renderApp();
+    }
+
+    function applyAccessibilityClasses() {
+      document.body.classList.remove('font-large', 'font-xlarge', 'high-contrast');
+      if (state.fontSize === 'large') document.body.classList.add('font-large');
+      if (state.fontSize === 'xlarge') document.body.classList.add('font-xlarge');
+      if (state.highContrast) document.body.classList.add('high-contrast');
+    }
+
+    /* =========================================================================
+       SHARED ILLUSTRATIONS (ELDERLY USER & PILL BOTTLE)
+       ========================================================================= */
+
+    function elderlyBannerIllustration() {
+      return `
+        <svg viewBox="0 0 320 150" class="w-full h-40 sm:h-48" preserveAspectRatio="xMidYMax slice">
+          <path d="M24 125 C12 95, 28 68, 52 58 C44 82, 42 104, 24 125 Z" fill="#B6C4B1" opacity="0.75" />
+          <path d="M296 125 C308 95, 292 68, 268 58 C276 82, 278 104, 296 125 Z" fill="#B6C4B1" opacity="0.75" />
+          <path d="M72 44 C72 38, 79 36, 82 42 C85 36, 92 38, 92 44 C92 51, 82 56, 82 56 C82 56, 72 51, 72 44 Z" fill="#D0A97E" opacity="0.8" />
+          <path d="M236 38 C236 34, 241 32, 243 36 C245 32, 250 34, 250 38 C250 43, 243 48, 243 48 C243 48, 236 43, 236 38 Z" fill="#7D9278" opacity="0.8" />
+          <!-- Shoulders & Soft Cardigan -->
+          <path d="M104 150 C110 116, 130 100, 160 100 C190 100, 210 116, 216 150 Z" fill="#D0A97E" />
+          <!-- Hijab / Scarf -->
+          <path d="M128 100 C122 68, 136 42, 160 42 C184 42, 198 68, 192 100 C184 114, 136 114, 128 100 Z" fill="#FAF8F3" stroke="#D9CFC1" stroke-width="2.4" />
+          <!-- Face -->
+          <ellipse cx="160" cy="76" rx="21" ry="25" fill="#F2D1B8" />
+          <!-- Warm Smile & Glasses -->
+          <circle cx="152" cy="73" r="2.2" fill="#2E3530" />
+          <circle cx="168" cy="73" r="2.2" fill="#2E3530" />
+          <circle cx="152" cy="73" r="6.5" stroke="#5E715A" stroke-width="1.6" fill="none" />
+          <circle cx="168" cy="73" r="6.5" stroke="#5E715A" stroke-width="1.6" fill="none" />
+          <line x1="158.5" y1="73" x2="161.5" y2="73" stroke="#5E715A" stroke-width="1.6" />
+          <path d="M153 85 Q160 91 167 85" stroke="#9B6B56" stroke-width="2.4" fill="none" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    function pillBottleIllustration() {
+      return `
+        <svg viewBox="0 0 140 110" class="w-36 h-28 mx-auto">
+          <rect x="34" y="38" width="52" height="60" rx="10" fill="#FFFFFF" stroke="#5E715A" stroke-width="3" />
+          <rect x="30" y="25" width="60" height="15" rx="5" fill="#D0A97E" stroke="#5E715A" stroke-width="2.6" />
+          <rect x="40" y="54" width="40" height="26" rx="5" fill="#EEF2EC" />
+          <line x1="46" y1="63" x2="74" y2="63" stroke="#5E715A" stroke-width="2.6" stroke-linecap="round" />
+          <line x1="46" y1="72" x2="64" y2="72" stroke="#D0A97E" stroke-width="2.6" stroke-linecap="round" />
+          <g transform="translate(98, 72) rotate(24)">
+            <rect x="-14" y="-7" width="28" height="14" rx="7" fill="#FFFFFF" stroke="#5E715A" stroke-width="2.4" />
+            <path d="M0 -7 H7 A7 7 0 0 1 7 7 H0 Z" fill="#C83E3B" />
+          </g>
+          <g transform="translate(88, 93) rotate(-18)">
+            <rect x="-12" y="-6" width="24" height="12" rx="6" fill="#F6ECE0" stroke="#D0A97E" stroke-width="2.2" />
+          </g>
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+       CHROME RENDERING (HEADER, TOP NAV RIBBON, BOTTOM NAV)
+       ========================================================================= */
+
+    function renderChrome() {
+      const ar = state.lang === 'ar';
+      document.documentElement.lang = ar ? 'ar' : 'en';
+      document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      document.body.dir = ar ? 'rtl' : 'ltr';
+      applyAccessibilityClasses();
+
+      document.getElementById('headerBrandTitle').textContent = ar ? 'رفق Rifq' : 'Rifq';
+      document.getElementById('headerTagline').textContent = ar ? 'رعاية اليوم .. راحة الغد' : 'Care Today .. Comfort Tomorrow';
+      document.getElementById('topSosLabel').textContent = ar ? 'طوارئ SOS' : 'SOS Emergency';
+
+      const userBadge = document.getElementById('headerUserBadge');
+      if (state.userName && state.userName.trim()) {
+        userBadge.textContent = `${ar ? 'المستفيد:' : 'Elderly User:'} ${state.userName.trim()}`;
+        userBadge.classList.remove('hidden');
+      } else {
+        userBadge.classList.add('hidden');
+      }
+
+      const btnEn = document.getElementById('btnLangEn');
+      const btnAr = document.getElementById('btnLangAr');
+      if (!ar) {
+        btnEn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-rifqSage text-white';
+        btnAr.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition text-rifqText hover:bg-rifqBg';
+      } else {
+        btnAr.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-rifqSage text-white';
+        btnEn.className = 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition text-rifqText hover:bg-rifqBg';
+      }
+
+      // Top screen ribbon
+      const topNav = document.getElementById('topScreenNav');
+      topNav.innerHTML = NAV_ITEMS.map((item) => {
+        const active = state.currentScreen === item.id;
+        const isSos = item.id === 'sos';
+        return `
+          <button onclick="navigateTo('${item.id}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5 ${
+            active
+              ? (isSos ? 'bg-rifqRed text-white shadow-xs' : 'bg-rifqSage text-white shadow-xs')
+              : (isSos ? 'bg-rifqRedSoft text-rifqRed hover:bg-rifqRed hover:text-white' : 'bg-rifqBg hover:bg-rifqSageSoft text-rifqText border border-rifqBorder/70')
+          }">
+            <span>${item.icon}</span>
+            <span>${ar ? item.ar : item.en}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Bottom navigation bar
+      const bottomItems = [
+        { id: 'home', en: 'Home', ar: 'الرئيسية', icon: '🏠' },
+        { id: 'medications', en: 'Medications', ar: 'الأدوية', icon: '💊' },
+        { id: 'messages', en: 'Messages', ar: 'الرسائل', icon: '💬' },
+        { id: 'family', en: 'Family', ar: 'الأسرة', icon: '🤍' },
+        { id: 'settings', en: 'Settings', ar: 'الإعدادات', icon: '⚙️' }
+      ];
+      const bottomNav = document.getElementById('bottomNavInner');
+      bottomNav.innerHTML = bottomItems.map((b) => {
+        const active = state.currentScreen === b.id;
+        return `
+          <button onclick="navigateTo('${b.id}')" class="py-1.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition ${
+            active ? 'bg-rifqSageSoft text-rifqSage font-extrabold' : 'text-rifqMuted hover:text-rifqText font-semibold'
+          }">
+            <span class="text-lg leading-none">${b.icon}</span>
+            <span class="text-xs">${ar ? b.ar : b.en}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       SCREEN RENDERERS (FULL-SCREEN RESPONSIVE VIEWS)
+       ========================================================================= */
+
+    function renderApp() {
+      renderChrome();
+      const viewport = document.getElementById('appViewport');
+      const ar = state.lang === 'ar';
+
+      switch (state.currentScreen) {
+        case 'splash':
+          viewport.innerHTML = renderSplash(ar);
+          break;
+        case 'login':
+          viewport.innerHTML = renderLogin(ar);
+          break;
+        case 'register':
+          viewport.innerHTML = renderRegister(ar);
+          break;
+        case 'otp':
+          viewport.innerHTML = renderOtp(ar);
+          break;
+        case 'home':
+          viewport.innerHTML = renderHome(ar);
+          break;
+        case 'alert':
+          viewport.innerHTML = renderMedAlert(ar);
+          break;
+        case 'medications':
+          viewport.innerHTML = renderMedications(ar);
+          break;
+        case 'appointments':
+          viewport.innerHTML = renderAppointments(ar);
+          break;
+        case 'tasks':
+          viewport.innerHTML = renderTasks(ar);
+          break;
+        case 'messages':
+          viewport.innerHTML = renderMessages(ar);
+          break;
+        case 'sos':
+          viewport.innerHTML = renderSos(ar);
+          break;
+        case 'family':
+          viewport.innerHTML = renderFamilyDashboard(ar);
+          break;
+        case 'settings':
+          viewport.innerHTML = renderSettings(ar);
+          break;
+        default:
+          viewport.innerHTML = renderHome(ar);
+      }
+    }
+
+    // 1. SPLASH SCREEN (Full-screen)
+    function renderSplash(ar) {
+      return `
+        <div class="flex-1 flex flex-col items-center justify-center text-center py-10 px-4 relative overflow-hidden rounded-3xl bg-white/75 border border-rifqBorder shadow-sm">
+          <div class="max-w-lg w-full space-y-6 relative z-10">
+            <div class="w-28 h-28 mx-auto rounded-3xl bg-rifqBg border border-rifqBorder shadow-sm flex items-center justify-center">
+              <svg viewBox="0 0 88 88" class="w-20 h-20">
+                <circle cx="29" cy="19" r="7.5" fill="#5E715A" />
+                <path d="M16 64 C15 44, 22 30, 36 30 C45 30, 52 35, 55 42 C47 38, 36 39, 31 49 C27 56, 32 65, 42 70 C30 69, 18 67, 16 64 Z" fill="#5E715A" />
+                <circle cx="59" cy="20" r="7.5" fill="#D0A97E" />
+                <path d="M72 65 C73 45, 66 31, 52 31 C43 31, 36 36, 33 43 C41 39, 52 40, 57 50 C61 57, 56 66, 46 71 C58 70, 70 68, 72 65 Z" fill="#D0A97E" />
+                <path d="M33 51 L44 41 L55 51" stroke="#5E715A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                <rect x="37" y="51.5" width="6" height="5.5" rx="1" fill="#D0A97E" />
+                <rect x="45" y="51.5" width="6" height="5.5" rx="1" fill="#D0A97E" />
+                <rect x="37" y="58.5" width="6" height="5.5" rx="1" fill="#D0A97E" />
+                <rect x="45" y="58.5" width="6" height="5.5" rx="1" fill="#D0A97E" />
+              </svg>
+            </div>
+
+            <div>
+              <h1 class="text-5xl sm:text-6xl font-extrabold text-rifqSage tracking-tight">${ar ? 'رفق' : 'Rifq'}</h1>
+              <p class="text-lg sm:text-xl font-medium text-rifqMuted mt-3">
+                ${ar ? 'رعاية اليوم .. راحة الغد' : 'Care Today .. Comfort Tomorrow'}
+              </p>
+              <p class="text-sm text-rifqMuted max-w-md mx-auto mt-2">
+                ${ar
+                  ? 'تطبيق ذكي متكامل لمساعدة كبار السن في إدارة الأدوية والمواعيد والمهام اليومية والتواصل الفوري مع الأسرة والطوارئ.'
+                  : 'An integrated assistive application supporting older adults with medications, appointments, daily routines, family chat, and instant emergency response.'}
+              </p>
+            </div>
+
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button onclick="navigateTo('login')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white text-base font-bold shadow-md transition flex items-center justify-center gap-2">
+                <span>${ar ? 'ابدأ الآن' : 'Get Started'}</span>
+                <span>${ar ? '←' : '→'}</span>
+              </button>
+              <button onclick="navigateTo('register')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-rifqSageSoft text-rifqText border border-rifqBorder text-base font-bold transition">
+                ${ar ? 'إنشاء حساب جديد' : 'Create Account'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Soft Decorative Waves -->
+          <svg viewBox="0 0 1200 180" class="absolute inset-x-0 bottom-0 w-full h-32 pointer-events-none" preserveAspectRatio="none">
+            <path d="M0 90 C320 20, 650 160, 1200 60 L1200 180 L0 180 Z" fill="#E8EFE6" opacity="0.7" />
+            <path d="M0 120 C420 175, 820 55, 1200 125 L1200 180 L0 180 Z" fill="#EFE4D4" opacity="0.6" />
+          </svg>
+        </div>
+      `;
+    }
+
+    // 2. LOGIN SCREEN (Captures user's name if entered, or lets them sign in)
+    function renderLogin(ar) {
+      return `
+        <div class="flex-1 flex items-center justify-center py-6">
+          <div class="w-full max-w-lg bg-white rounded-3xl border border-rifqBorder p-6 sm:p-9 shadow-sm space-y-6">
+            <div class="flex items-center justify-between">
+              <button onclick="navigateTo('splash')" class="w-10 h-10 rounded-full bg-rifqBg hover:bg-rifqSageSoft flex items-center justify-center font-bold text-rifqText">
+                ${ar ? '→' : '←'}
+              </button>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rifqSageSoft text-rifqSage">FR_002</span>
+            </div>
+
+            <div class="text-center">
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-rifqText">${ar ? 'مرحباً بعودتك' : 'Welcome Back'}</h1>
+              <p class="text-sm text-rifqMuted mt-1">${ar ? 'سجّل الدخول للمتابعة إلى حسابك' : 'Sign in to continue to your Rifq account'}</p>
+            </div>
+
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-rifqText mb-1.5">${ar ? 'اسم المستخدم / كبير السن' : 'Full Name (Elderly User Name)'}</label>
+                <input type="text" required value="${escapeAttr(uiTemp.loginName || state.userName)}" oninput="uiTemp.loginName = this.value" placeholder="${ar ? 'أدخل الاسم ليظهر في التطبيق...' : 'Enter your name to personalize the app...'}" class="w-full px-4 py-3.5 rounded-2xl bg-rifqBg border border-rifqBorder focus:border-rifqSage outline-none text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-rifqText mb-1.5">${ar ? 'البريد الإلكتروني أو رقم الجوال' : 'Email or Phone Number'}</label>
+                <input type="text" required value="${escapeAttr(uiTemp.loginIdentifier)}" oninput="uiTemp.loginIdentifier = this.value" placeholder="${ar ? '05xxxxxxxx أو name@email.com' : '05xxxxxxxx or name@email.com'}" class="w-full px-4 py-3.5 rounded-2xl bg-rifqBg border border-rifqBorder focus:border-rifqSage outline-none text-sm" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold text-rifqText">${ar ? 'كلمة المرور' : 'Password'}</label>
+                  <button type="button" onclick="navigateTo('otp')" class="text-xs font-semibold text-rifqSage hover:underline">
+                    ${ar ? 'نسيت كلمة المرور؟' : 'Forgot Password?'}
+                  </button>
+                </div>
+                <div class="relative">
+                  <input type="${uiTemp.showLoginPass ? 'text' : 'password'}" required value="${escapeAttr(uiTemp.loginPassword)}" oninput="uiTemp.loginPassword = this.value" placeholder="••••••••" class="w-full px-4 py-3.5 rounded-2xl bg-rifqBg border border-rifqBorder focus:border-rifqSage outline-none text-sm" />
+                  <button type="button" onclick="uiTemp.showLoginPass = !uiTemp.showLoginPass; renderApp()" class="absolute inset-y-0 ${ar ? 'left-3.5' : 'right-3.5'} flex items-center text-rifqMuted text-sm">
+                    👁️
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white font-bold text-base shadow-sm transition">
+                ${ar ? 'تسجيل الدخول' : 'Login'}
+              </button>
+            </form>
+
+            <div class="relative flex py-1 items-center">
+              <div class="grow border-t border-rifqBorder"></div>
+              <span class="shrink mx-3 text-xs text-rifqMuted font-semibold">${ar ? 'أو' : 'or'}</span>
+              <div class="grow border-t border-rifqBorder"></div>
+            </div>
+
+            <button onclick="navigateTo('register')" class="w-full py-3.5 rounded-2xl bg-rifqBg hover:bg-rifqSageSoft text-rifqText border border-rifqBorder font-bold text-sm transition flex items-center justify-center gap-2">
+              <span>👤+</span>
+              <span>${ar ? 'إنشاء حساب جديد' : 'Create Account'}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. FAMILY / USER REGISTRATION SCREEN (FR_001 — Captures User Name Dynamically)
+    function renderRegister(ar) {
+      return `
+        <div class="flex-1 flex items-center justify-center py-6">
+          <div class="w-full max-w-lg bg-white rounded-3xl border border-rifqBorder p-6 sm:p-9 shadow-sm space-y-5">
+            <div class="flex items-center justify-between">
+              <button onclick="navigateTo('login')" class="w-10 h-10 rounded-full bg-rifqBg hover:bg-rifqSageSoft flex items-center justify-center font-bold text-rifqText">
+                ${ar ? '→' : '←'}
+              </button>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rifqSageSoft text-rifqSage">FR_001</span>
+            </div>
+
+            <div class="text-center">
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-rifqText">${ar ? 'إنشاء حساب' : 'Create Account'}</h1>
+              <p class="text-sm text-rifqMuted mt-1">${ar ? 'انضم إلى رفق لرعاية أفضل' : 'Join Rifq for better care'}</p>
+            </div>
+
+            <form onsubmit="handleRegisterSubmit(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-rifqText mb-1">${ar ? 'الاسم الكامل (اسم المستفيد / كبير السن)' : 'Full Name (Displayed Across App)'}</label>
+                <input type="text" required value="${escapeAttr(uiTemp.regName || state.userName)}" oninput="uiTemp.regName = this.value" placeholder="${ar ? 'مثال: سارة العبدلي أو محمد الغامدي' : 'e.g., Sarah Al-Abdali or Mohammed'}" class="w-full px-4 py-3 rounded-2xl bg-rifqBg border border-rifqBorder focus:border-rifqSage outline-none text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-rifqText mb-1">${ar ? 'رقم الجوال' : 'Phone Number'}</label>
+                <input type="tel" required value="${escapeAttr(uiTemp.regPhone || state.userPhone)}" oninput="uiTemp.regPhone = this.value" placeholder="05xxxxxxxx" class="w-full px-4 py-3 rounded-2xl bg-rifqBg border border-rifqBorder focus:border-rifqSage outline-none text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-rifqText mb-1">${ar ? 'البريد الإلكتروني' : 'Email Address'}</label>
+                <input type="email" required value="${escapeAttr(uiTemp.regEmail || state.userEmail)}" oninput="uiTemp.regEmail = this.value" placeholder="user@example.com" class="w-full px-4 py-3 rounded-2xl bg-rifqBg border border-rifqBorder focus:border-rifqSage outline-none text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-rifqText mb-1">${ar ? 'كلمة المرور' : 'Password'}</label>
+                <input type="password" required value="${escapeAttr(uiTemp.regPassword)}" oninput="uiTemp.regPassword = this.value" placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl bg-rifqBg border border-rifqBorder focus:border-rifqSage outline-none text-sm" />
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white font-bold text-base shadow-sm transition mt-2">
+                ${ar ? 'تسجيل ومتابعة التحقق' : 'Register'}
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. OTP VERIFICATION SCREEN (FR_001 / FR_003)
+    function renderOtp(ar) {
+      return `
+        <div class="flex-1 flex items-center justify-center py-6">
+          <div class="w-full max-w-md bg-white rounded-3xl border border-rifqBorder p-6 sm:p-9 shadow-sm text-center space-y-6">
+            <div class="flex items-center justify-between">
+              <button onclick="navigateTo('register')" class="w-10 h-10 rounded-full bg-rifqBg hover:bg-rifqSageSoft flex items-center justify-center font-bold text-rifqText">
+                ${ar ? '→' : '←'}
+              </button>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rifqSageSoft text-rifqSage">OTP • FR_003</span>
+            </div>
+
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-rifqText">${ar ? 'تحقق من رقمك' : 'Verify Your Number'}</h1>
+              <p class="text-sm text-rifqMuted mt-2">
+                ${ar ? 'أدخل الرمز المكون من 4 أرقام المرسل إلى جوالك' : 'Enter the 4-digit code sent to your phone'}
+              </p>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 my-4" dir="ltr">
+              ${[0, 1, 2, 3].map((i) => `
+                <input id="otpBox_${i}" type="text" inputmode="numeric" maxlength="1" value="${escapeAttr(uiTemp.otp[i])}" oninput="handleOtpBox(${i}, this.value)" class="w-14 h-16 text-center text-2xl font-extrabold bg-rifqBg border-2 border-rifqBorder focus:border-rifqSage rounded-2xl outline-none text-rifqText" />
+              `).join('')}
+            </div>
+
+            <button type="button" onclick="showToast('New verification code sent!', 'تم إرسال رمز تحقق جديد!')" class="text-xs font-semibold text-rifqSage hover:underline">
+              ${ar ? 'إعادة إرسال الرمز (00:59)' : 'Resend Code (00:59)'}
+            </button>
+
+            <button onclick="verifyOtpAndEnter()" class="w-full py-3.5 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white font-bold text-base shadow-sm transition">
+              ${ar ? 'تحقق ودخول' : 'Verify'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. ELDERLY HOME SCREEN (Full-screen dashboard with user's entered name)
+    function renderHome(ar) {
+      const hasName = Boolean(state.userName && state.userName.trim());
+      const greetingName = hasName
+        ? state.userName.trim()
+        : (ar ? 'ضيفنا العزيز' : 'Friend');
+
+      const pendingMeds = state.medications.filter((m) => !m.taken).length;
+      const pendingTasks = state.tasks.filter((t) => !t.done).length;
+
+      return `
+        <div class="space-y-6">
+          <!-- Personalized Greeting & Quick Name Setup if not entered yet -->
+          <div class="bg-white rounded-3xl border border-rifqBorder p-5 sm:p-7 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 flex-1">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h1 class="text-2xl sm:text-4xl font-extrabold text-rifqText tracking-tight">
+                    ${ar ? `مرحباً، ${escapeHtml(greetingName)}! 👋` : `Hello, ${escapeHtml(greetingName)}! 👋`}
+                  </h1>
+                  <p class="text-sm sm:text-base text-rifqMuted mt-1">
+                    ${ar ? 'نحن هنا من أجلك اليوم وكل يوم' : "We're here for you today and every day"}
+                  </p>
+                </div>
+                <button onclick="navigateTo('alert')" class="relative w-12 h-12 rounded-2xl bg-rifqSageSoft hover:bg-rifqSage hover:text-white text-rifqSage flex items-center justify-center text-xl transition" title="${ar ? 'التنبيهات' : 'Alerts'}">
+                  🔔
+                  ${pendingMeds > 0 ? `<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rifqRed text-white text-xs font-bold flex items-center justify-center">${pendingMeds}</span>` : ''}
+                </button>
+              </div>
+
+              ${!hasName ? `
+                <div class="p-3.5 rounded-2xl bg-rifqTanSoft/75 border border-rifqTan/40 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                  <input id="quickNameInput" type="text" placeholder="${ar ? 'اكتب اسمك هنا ليظهر في الواجهة...' : 'Enter your name here to personalize the interface...'}" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-rifqBorder text-sm outline-none" />
+                  <button onclick="saveQuickName()" class="px-4 py-2 rounded-xl bg-rifqSage hover:bg-rifqSageDark text-white text-xs sm:text-sm font-bold transition">
+                    ${ar ? 'حفظ الاسم' : 'Save Name'}
+                  </button>
+                </div>
+              ` : `
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button onclick="navigateTo('settings')" class="text-xs font-semibold text-rifqSage hover:underline">
+                    ✏️ ${ar ? 'تعديل الاسم أو الإعدادات' : 'Edit Name or Settings'}
+                  </button>
+                </div>
+              `}
+            </div>
+
+            <!-- Warm Illustration Card -->
+            <div class="w-full lg:w-80 rounded-2xl bg-[#EEF2EC] border border-[#DCE4D8] overflow-hidden shrink-0">
+              ${elderlyBannerIllustration()}
+            </div>
+          </div>
+
+          <!-- 4 Primary Large Accessible Tiles + SOS Banner -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Medications Tile -->
+            <button onclick="navigateTo('medications')" class="bg-white hover:bg-rifqSageSoft/60 border border-rifqBorder hover:border-rifqSage/40 rounded-3xl p-6 text-start shadow-xs transition flex flex-col justify-between gap-4 group">
+              <div class="flex items-center justify-between">
+                <span class="w-14 h-14 rounded-2xl bg-rifqSageSoft text-3xl flex items-center justify-center group-hover:scale-105 transition">💊</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-rifqBg text-rifqMuted border border-rifqBorder">
+                  ${state.medications.length} ${ar ? 'أدوية' : 'Meds'}
+                </span>
+              </div>
+              <div>
+                <h2 class="text-xl font-extrabold text-rifqText">${ar ? 'الأدوية' : 'Medications'}</h2>
+                <p class="text-xs sm:text-sm text-rifqMuted mt-1">${ar ? 'إضافة وحذف ومتابعة جرعات اليوم' : 'Add, delete & confirm daily doses'}</p>
+              </div>
+            </button>
+
+            <!-- Appointments Tile -->
+            <button onclick="navigateTo('appointments')" class="bg-white hover:bg-rifqSageSoft/60 border border-rifqBorder hover:border-rifqSage/40 rounded-3xl p-6 text-start shadow-xs transition flex flex-col justify-between gap-4 group">
+              <div class="flex items-center justify-between">
+                <span class="w-14 h-14 rounded-2xl bg-rifqTanSoft text-3xl flex items-center justify-center group-hover:scale-105 transition">📅</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-rifqBg text-rifqMuted border border-rifqBorder">
+                  ${state.appointments.length} ${ar ? 'مواعيد' : 'Visits'}
+                </span>
+              </div>
+              <div>
+                <h2 class="text-xl font-extrabold text-rifqText">${ar ? 'المواعيد' : 'Appointments'}</h2>
+                <p class="text-xs sm:text-sm text-rifqMuted mt-1">${ar ? 'مواعيد المستشفى والعيادات القادمة' : 'Upcoming clinic & hospital visits'}</p>
+              </div>
+            </button>
+
+            <!-- Daily Tasks Tile -->
+            <button onclick="navigateTo('tasks')" class="bg-white hover:bg-rifqSageSoft/60 border border-rifqBorder hover:border-rifqSage/40 rounded-3xl p-6 text-start shadow-xs transition flex flex-col justify-between gap-4 group">
+              <div class="flex items-center justify-between">
+                <span class="w-14 h-14 rounded-2xl bg-rifqSageSoft text-3xl flex items-center justify-center group-hover:scale-105 transition">✅</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-rifqBg text-rifqMuted border border-rifqBorder">
+                  ${pendingTasks} ${ar ? 'متبقية' : 'Left'}
+                </span>
+              </div>
+              <div>
+                <h2 class="text-xl font-extrabold text-rifqText">${ar ? 'المهام اليومية' : 'Tasks'}</h2>
+                <p class="text-xs sm:text-sm text-rifqMuted mt-1">${ar ? 'تنظيم الأنشطة اليومية الصحية' : 'Daily wellness & routine checklist'}</p>
+              </div>
+            </button>
+
+            <!-- Messages Tile -->
+            <button onclick="navigateTo('messages')" class="bg-white hover:bg-rifqSageSoft/60 border border-rifqBorder hover:border-rifqSage/40 rounded-3xl p-6 text-start shadow-xs transition flex flex-col justify-between gap-4 group">
+              <div class="flex items-center justify-between">
+                <span class="w-14 h-14 rounded-2xl bg-rifqTanSoft text-3xl flex items-center justify-center group-hover:scale-105 transition">💬</span>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-rifqBg text-rifqMuted border border-rifqBorder">
+                  ${ar ? 'صور وصوت' : 'Photo & Voice'}
+                </span>
+              </div>
+              <div>
+                <h2 class="text-xl font-extrabold text-rifqText">${ar ? 'الرسائل' : 'Messages'}</h2>
+                <p class="text-xs sm:text-sm text-rifqMuted mt-1">${ar ? 'محادثات مع الأسرة والطبيب والمركز' : 'Chat with Family, Doctor & Care Center'}</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- One-Tap Emergency SOS & Family Dashboard Strip -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button onclick="navigateTo('sos')" class="rounded-3xl bg-rifqRed hover:bg-rifqRedDark text-white p-6 shadow-sm transition flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 text-start">
+                <span class="w-14 h-14 rounded-2xl bg-white/20 text-3xl flex items-center justify-center shrink-0">🆘</span>
+                <div>
+                  <h3 class="text-xl font-extrabold">${ar ? 'طلب مساعدة طارئة (SOS)' : 'One-Tap Emergency SOS'}</h3>
+                  <p class="text-xs sm:text-sm text-white/90 mt-0.5">
+                    ${ar ? 'إرسال استغاثة فورية للأسرة والطبيب والإسعاف السعودي 997' : 'Alert Family, Doctor & Saudi Ambulance (997) immediately'}
+                  </p>
+                </div>
+              </div>
+              <span class="text-2xl font-bold">${ar ? '←' : '→'}</span>
+            </button>
+
+            <button onclick="navigateTo('family')" class="rounded-3xl bg-white hover:bg-rifqTanSoft/50 border border-rifqBorder p-6 shadow-xs transition flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 text-start">
+                <span class="w-14 h-14 rounded-2xl bg-rifqTanSoft text-3xl flex items-center justify-center shrink-0">👥</span>
+                <div>
+                  <h3 class="text-xl font-extrabold text-rifqText">${ar ? 'لوحة متابعة الأسرة' : 'Family Dashboard'}</h3>
+                  <p class="text-xs sm:text-sm text-rifqMuted mt-0.5">
+                    ${ar ? 'متابعة الحالة الصحية وتقارير الالتزام والإعدادات' : 'Monitor health status, medication logs & settings'}
+                  </p>
+                </div>
+              </div>
+              <span class="text-2xl font-bold text-rifqSage">${ar ? '←' : '→'}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 6. MEDICATION ALERT SCREEN (FR_004, FR_008)
+    function renderMedAlert(ar) {
+      const targetMed = state.medications.find((m) => m.id === state.activeAlertMedId) || state.medications[0];
+      const medTitle = targetMed
+        ? targetMed.name
+        : (ar ? 'جرعة الدواء المجدولة' : 'Scheduled Medication Dose');
+      const medDose = targetMed
+        ? `${targetMed.dosage} • ${targetMed.time}`
+        : (ar ? 'يرجى تناول جرعتك الموصوفة الآن' : 'Time to take your prescribed medication');
+
+      return `
+        <div class="flex-1 flex items-center justify-center py-6">
+          <div class="w-full max-w-xl bg-rifqRedSoft/70 rounded-3xl border border-rifqRed/20 p-7 sm:p-10 text-center shadow-sm space-y-6">
+            <div class="w-20 h-20 mx-auto rounded-full bg-rifqRed/15 text-rifqRed text-4xl flex items-center justify-center">
+              🔔
+            </div>
+
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white text-rifqRed border border-rifqRed/20 mb-2">
+                FR_004 • ${ar ? 'تنبيه صوتي ومرئي' : 'Audio-Visual Alert'}
+              </span>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-rifqText">${ar ? 'تنبيه موعد الدواء' : 'Medication Alert'}</h1>
+              <p class="text-lg font-bold text-rifqSage mt-2">${escapeHtml(medTitle)}</p>
+              <p class="text-base text-rifqMuted mt-1">${escapeHtml(medDose)}</p>
+            </div>
+
+            ${pillBottleIllustration()}
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <button onclick="speakMedicationAlert('${escapeAttr(medTitle)}')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-rifqSageSoft text-rifqText border border-rifqBorder font-bold text-sm transition flex items-center justify-center gap-2">
+                <span>🔊</span>
+                <span>${ar ? 'قراءة التنبيه صوتياً' : 'Voice Readout'}</span>
+              </button>
+
+              <button onclick="confirmAlertIntake('${targetMed ? targetMed.id : ''}')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white font-extrabold text-base shadow-md transition">
+                ✓ ${ar ? 'تأكيد تناول الدواء (موافق)' : 'Confirm Taken (OK)'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 7. TODAY'S MEDICATIONS SCREEN (Add & Delete Medications Dynamically)
+    function renderMedications(ar) {
+      return `
+        <div class="space-y-6">
+          <!-- Header & Add Medication Action -->
+          <div class="bg-white rounded-3xl border border-rifqBorder p-5 sm:p-7 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-rifqText">${ar ? 'أدوية اليوم' : "Today's Medications"}</h1>
+              <p class="text-sm text-rifqMuted mt-1">
+                ${ar
+                  ? 'أضف أدويتك الخاصة أو احذفها وتابع تأكيد الجرعات اليومية'
+                  : 'Add your own medications, delete items, and confirm daily intake'}
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="uiTemp.showAddMedModal = !uiTemp.showAddMedModal; renderApp()" class="px-5 py-3 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white text-sm font-bold shadow-xs transition flex items-center gap-2">
+                <span>+</span>
+                <span>${ar ? 'إضافة دواء جديد' : 'Add Medication'}</span>
+              </button>
+              ${state.medications.length > 0 ? `
+                <button onclick="navigateTo('alert')" class="px-4 py-3 rounded-2xl bg-rifqTanSoft hover:bg-rifqTan/30 text-rifqText text-sm font-bold border border-rifqTan/40 transition">
+                  🔔 ${ar ? 'معاينة التنبيه' : 'Preview Alert'}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Add New Medication Form Card -->
+          ${uiTemp.showAddMedModal ? `
+            <form onsubmit="handleAddMedication(event)" class="bg-white rounded-3xl border-2 border-rifqSage/40 p-6 shadow-md space-y-4">
+              <div class="flex items-center justify-between border-b border-rifqBorder pb-3">
+                <h2 class="text-lg font-extrabold text-rifqSage">${ar ? 'إضافة دواء جديد إلى الجدول' : 'Add New Medication to Schedule'}</h2>
+                <button type="button" onclick="uiTemp.showAddMedModal = false; renderApp()" class="w-8 h-8 rounded-full bg-rifqBg text-rifqText font-bold">✕</button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-rifqText mb-1">${ar ? 'اسم الدواء *' : 'Medication Name *'}</label>
+                  <input type="text" required value="${escapeAttr(uiTemp.newMedName)}" oninput="uiTemp.newMedName = this.value" placeholder="${ar ? 'مثال: منظم السكر' : 'e.g., Blood Pressure Pill'}" class="w-full px-3.5 py-2.5 rounded-xl bg-rifqBg border border-rifqBorder text-sm outline-none focus:border-rifqSage" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-rifqText mb-1">${ar ? 'الجرعة والتعليمات *' : 'Dosage & Instructions *'}</label>
+                  <input type="text" required value="${escapeAttr(uiTemp.newMedDosage)}" oninput="uiTemp.newMedDosage = this.value" placeholder="${ar ? 'حبة واحدة - بعد الفطور' : '1 tablet - After Breakfast'}" class="w-full px-3.5 py-2.5 rounded-xl bg-rifqBg border border-rifqBorder text-sm outline-none focus:border-rifqSage" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-rifqText mb-1">${ar ? 'وقت الجرعة' : 'Scheduled Time'}</label>
+                  <input type="time" value="${escapeAttr(uiTemp.newMedTime)}" oninput="uiTemp.newMedTime = this.value" class="w-full px-3.5 py-2.5 rounded-xl bg-rifqBg border border-rifqBorder text-sm outline-none focus:border-rifqSage" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-rifqText mb-1">${ar ? 'صورة الدواء (اختياري)' : 'Medicine Photo (Optional)'}</label>
+                  <input type="file" accept="image/*" onchange="handleNewMedPhoto(event)" class="w-full text-xs text-rifqMuted file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rifqSageSoft file:text-rifqSage" />
+                </div>
+              </div>
+
+              <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="uiTemp.showAddMedModal = false; renderApp()" class="px-5 py-2.5 rounded-xl bg-rifqBg text-rifqText text-sm font-bold">
+                  ${ar ? 'إلغاء' : 'Cancel'}
+                </button>
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-rifqSage hover:bg-rifqSageDark text-white text-sm font-bold shadow-xs">
+                  ${ar ? 'حفظ الدواء' : 'Save Medication'}
+                </button>
+              </div>
+            </form>
+          ` : ''}
+
+          <!-- Medications List (Empty State or User-Added Cards with Delete Button) -->
+          ${state.medications.length === 0 ? `
+            <div class="bg-white rounded-3xl border border-dashed border-rifqBorder p-10 text-center space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-rifqSageSoft text-3xl flex items-center justify-center">💊</div>
+              <div>
+                <h3 class="text-lg font-extrabold text-rifqText">${ar ? 'لا توجد أدوية مضافة حالياً' : 'No Medications Added Yet'}</h3>
+                <p class="text-sm text-rifqMuted mt-1">
+                  ${ar ? 'اضغط على زر "إضافة دواء جديد" لإدخال أدويتك وجدولتها.' : 'Tap "Add Medication" above to enter and schedule your medications.'}
+                </p>
+              </div>
+              <button onclick="uiTemp.showAddMedModal = true; renderApp()" class="px-6 py-3 rounded-2xl bg-rifqSage text-white text-sm font-bold">
+                + ${ar ? 'إضافة أول دواء' : 'Add Your First Medication'}
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${state.medications.map((med) => `
+                <div class="bg-white rounded-3xl border ${med.taken ? 'border-rifqSage/50 bg-rifqSageSoft/25' : 'border-rifqBorder'} p-5 shadow-xs flex flex-col justify-between gap-4">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      ${med.photo
+                        ? `<img src="${med.photo}" alt="${escapeAttr(med.name)}" class="w-14 h-14 rounded-2xl object-cover border border-rifqBorder shrink-0" />`
+                        : `<span class="w-14 h-14 rounded-2xl bg-rifqSageSoft text-2xl flex items-center justify-center shrink-0">💊</span>`
+                      }
+                      <div class="min-w-0">
+                        <h3 class="font-extrabold text-lg text-rifqText truncate">${escapeHtml(med.name)}</h3>
+                        <p class="text-xs sm:text-sm text-rifqMuted truncate">${escapeHtml(med.dosage)}</p>
+                        <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rifqTanSoft text-rifqText">⏰ ${escapeHtml(med.time)}</span>
+                      </div>
+                    </div>
+
+                    <!-- Delete Medication Button -->
+                    <button onclick="deleteMedication('${med.id}')" class="p-2.5 rounded-xl bg-rifqRedSoft hover:bg-rifqRed text-rifqRed hover:text-white transition shrink-0" title="${ar ? 'حذف الدواء' : 'Delete Medication'}">
+                      🗑️
+                    </button>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 pt-2 border-t border-rifqBorder/70">
+                    <button onclick="toggleMedicationTaken('${med.id}')" class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 ${
+                      med.taken
+                        ? 'bg-rifqSage text-white'
+                        : 'bg-rifqBg hover:bg-rifqSageSoft text-rifqText border border-rifqBorder'
+                    }">
+                      <span>${med.taken ? '✓' : '○'}</span>
+                      <span>${med.taken ? (ar ? 'تم التناول' : 'Taken') : (ar ? 'تأكيد التناول' : 'Confirm Taken')}</span>
+                    </button>
+
+                    <button onclick="triggerSingleMedAlert('${med.id}')" class="py-2.5 px-3 rounded-xl bg-rifqBg hover:bg-rifqTanSoft text-rifqText border border-rifqBorder text-xs font-bold" title="${ar ? 'تشغيل التنبيه' : 'Trigger Alert'}">
+                      🔔
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="markAllMedsTaken()" class="px-6 py-3.5 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white font-bold text-sm shadow-sm transition">
+                ✓ ${ar ? 'تحديد جميع الأدوية كمتناولة' : 'Mark All as Taken'}
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // 8. APPOINTMENTS SCREEN (FR_005)
+    function renderAppointments(ar) {
+      const mainAppt = state.appointments[0];
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl border border-rifqBorder p-5 sm:p-7 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-rifqText">${ar ? 'المواعيد الطبية' : 'Appointments'}</h1>
+              <p class="text-sm text-rifqMuted mt-1">${ar ? 'جدولة الزيارات الطبية والتذكير المسبق بها' : 'Manage upcoming doctor visits and advance reminders'}</p>
+            </div>
+            <button onclick="uiTemp.showAddApptModal = !uiTemp.showAddApptModal; renderApp()" class="px-5 py-3 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white text-sm font-bold shadow-xs transition">
+              + ${ar ? 'إضافة موعد جديد' : 'Add New Appointment'}
+            </button>
+          </div>
+
+          ${uiTemp.showAddApptModal ? `
+            <form onsubmit="handleAddAppointment(event)" class="bg-white rounded-3xl border-2 border-rifqSage/40 p-6 shadow-md space-y-4">
+              <h2 class="text-lg font-extrabold text-rifqSage">${ar ? 'إضافة موعد طبي جديد' : 'Schedule New Medical Appointment'}</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold mb-1">${ar ? 'نوع الزيارة / التخصص *' : 'Visit Title / Specialty *'}</label>
+                  <input type="text" required value="${escapeAttr(uiTemp.newApptTitle)}" oninput="uiTemp.newApptTitle = this.value" placeholder="${ar ? 'مثال: فحص قلب دوري' : 'e.g., Cardiology Checkup'}" class="w-full px-3.5 py-2.5 rounded-xl bg-rifqBg border border-rifqBorder text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">${ar ? 'اسم الطبيب' : 'Doctor Name'}</label>
+                  <input type="text" value="${escapeAttr(uiTemp.newApptDoctor)}" oninput="uiTemp.newApptDoctor = this.value" placeholder="${ar ? 'د. أحمد' : 'Dr. Ahmed'}" class="w-full px-3.5 py-2.5 rounded-xl bg-rifqBg border border-rifqBorder text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">${ar ? 'المستشفى أو العيادة *' : 'Hospital / Clinic *'}</label>
+                  <input type="text" required value="${escapeAttr(uiTemp.newApptPlace)}" oninput="uiTemp.newApptPlace = this.value" placeholder="${ar ? 'مستشفى الملك عبدالعزيز' : 'King Abdulaziz Hospital'}" class="w-full px-3.5 py-2.5 rounded-xl bg-rifqBg border border-rifqBorder text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">${ar ? 'التاريخ' : 'Date'}</label>
+                  <input type="date" value="${escapeAttr(uiTemp.newApptDate)}" oninput="uiTemp.newApptDate = this.value" class="w-full px-3.5 py-2.5 rounded-xl bg-rifqBg border border-rifqBorder text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">${ar ? 'الوقت' : 'Time'}</label>
+                  <input type="text" value="${escapeAttr(uiTemp.newApptTime)}" oninput="uiTemp.newApptTime = this.value" class="w-full px-3.5 py-2.5 rounded-xl bg-rifqBg border border-rifqBorder text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1">${ar ? 'ملاحظات' : 'Notes'}</label>
+                  <input type="text" value="${escapeAttr(uiTemp.newApptNotes)}" oninput="uiTemp.newApptNotes = this.value" placeholder="${ar ? 'صيام 8 ساعات...' : 'Fasting 8 hours...'}" class="w-full px-3.5 py-2.5 rounded-xl bg-rifqBg border border-rifqBorder text-sm outline-none" />
+                </div>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="uiTemp.showAddApptModal = false; renderApp()" class="px-5 py-2.5 rounded-xl bg-rifqBg text-sm font-bold">${ar ? 'إلغاء' : 'Cancel'}</button>
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-rifqSage text-white text-sm font-bold">${ar ? 'حفظ الموعد' : 'Save Appointment'}</button>
+              </div>
+            </form>
+          ` : ''}
+
+          ${mainAppt ? `
+            <div class="bg-white rounded-3xl border border-rifqBorder p-6 sm:p-8 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="flex items-start gap-4">
+                <span class="w-16 h-16 rounded-2xl bg-rifqSageSoft text-3xl flex items-center justify-center shrink-0">📅</span>
+                <div>
+                  <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-rifqTanSoft text-rifqText">${ar ? 'الموعد القادم الأقرب' : 'Next Highlighted Appointment'}</span>
+                  <h2 class="text-2xl font-extrabold text-rifqText mt-2">${escapeHtml(ar ? mainAppt.titleAr : mainAppt.titleEn)}</h2>
+                  <p class="text-base font-bold text-rifqSage mt-0.5">${escapeHtml(mainAppt.date)} • ${escapeHtml(mainAppt.time)}</p>
+                  <p class="text-sm text-rifqMuted mt-1">📍 ${escapeHtml(ar ? mainAppt.placeAr : mainAppt.placeEn)} — ${escapeHtml(ar ? mainAppt.doctorAr : mainAppt.doctorEn)}</p>
+                </div>
+              </div>
+              <button onclick="deleteAppointment('${mainAppt.id}')" class="self-start md:self-center px-4 py-2.5 rounded-xl bg-rifqRedSoft hover:bg-rifqRed text-rifqRed hover:text-white text-xs font-bold transition">
+                🗑️ ${ar ? 'حذف الموعد' : 'Delete'}
+              </button>
+            </div>
+          ` : ''}
+
+          <div class="space-y-3">
+            <h3 class="text-base font-extrabold text-rifqText px-1">${ar ? 'جميع المواعيد القادمة' : 'Upcoming Appointments'}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${state.appointments.map((a) => `
+                <div class="bg-white rounded-2xl border border-rifqBorder p-5 flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-2xl bg-rifqBg border border-rifqBorder text-xl flex items-center justify-center">🏥</span>
+                    <div>
+                      <div class="font-extrabold text-base text-rifqText">${escapeHtml(ar ? a.titleAr : a.titleEn)}</div>
+                      <div class="text-xs font-bold text-rifqSage">${escapeHtml(a.date)} • ${escapeHtml(a.time)}</div>
+                      <div class="text-xs text-rifqMuted">${escapeHtml(ar ? a.placeAr : a.placeEn)}</div>
+                    </div>
+                  </div>
+                  <button onclick="deleteAppointment('${a.id}')" class="p-2 rounded-xl bg-rifqRedSoft text-rifqRed hover:bg-rifqRed hover:text-white text-xs font-bold transition">🗑️</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 9. DAILY TASKS SCREEN (FR_009)
+    function renderTasks(ar) {
+      const completedCount = state.tasks.filter((t) => t.done).length;
+      const totalCount = state.tasks.length;
+      return `
+        <div class="max-w-4xl mx-auto w-full space-y-6">
+          <div class="bg-white rounded-3xl border border-rifqBorder p-5 sm:p-7 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-rifqText">${ar ? 'المهام اليومية' : 'Daily Tasks'}</h1>
+                <p class="text-sm text-rifqMuted mt-1">${ar ? `تم إنجاز ${completedCount} من ${totalCount} مهام اليوم` : `Completed ${completedCount} of ${totalCount} tasks today`}</p>
+              </div>
+            </div>
+
+            <!-- Add Task Input -->
+            <form onsubmit="handleAddTask(event)" class="flex items-center gap-2.5">
+              <input type="text" value="${escapeAttr(uiTemp.newTaskInput)}" oninput="uiTemp.newTaskInput = this.value" placeholder="${ar ? 'أضف مهمة يومية جديدة...' : 'Add a new daily task...'}" class="flex-1 px-4 py-3 rounded-2xl bg-rifqBg border border-rifqBorder focus:border-rifqSage outline-none text-sm" />
+              <button type="submit" class="px-5 py-3 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white text-sm font-bold shrink-0">
+                + ${ar ? 'إضافة' : 'Add'}
+              </button>
+            </form>
+          </div>
+
+          <div class="space-y-3">
+            ${state.tasks.map((t) => `
+              <div class="bg-white rounded-2xl border ${t.done ? 'border-rifqSage/40 bg-rifqSageSoft/25' : 'border-rifqBorder'} p-4 sm:p-5 flex items-center justify-between gap-3 shadow-2xs">
+                <button onclick="toggleTaskItem('${t.id}')" class="flex items-center gap-3.5 text-start flex-1">
+                  <span class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition ${t.done ? 'bg-rifqSage text-white' : 'border-2 border-rifqBorder bg-rifqBg text-transparent'}">✓</span>
+                  <span class="text-base sm:text-lg font-bold ${t.done ? 'line-through text-rifqMuted' : 'text-rifqText'}">${escapeHtml(ar ? t.titleAr : t.titleEn)}</span>
+                </button>
+                <button onclick="deleteTaskItem('${t.id}')" class="p-2 rounded-xl bg-rifqRedSoft hover:bg-rifqRed text-rifqRed hover:text-white text-xs font-bold transition">🗑️</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Great Job Encouragement Card -->
+          <div class="bg-[#EEF2EC] border border-[#D4DFD0] rounded-3xl p-6 text-center space-y-1">
+            <div class="text-4xl">🏆</div>
+            <h2 class="text-xl font-extrabold text-rifqText">${ar ? 'أحسنت! عمل رائع' : 'Great job!'}</h2>
+            <p class="text-sm text-rifqMuted">${ar ? 'استمر في إتمام مهامك اليومية للحفاظ على صحتك 💚' : 'Keep going to stay active and healthy 💚'}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 10. MESSAGES SCREEN (Delete Sent Messages + Send Images + Record Audio Voice Notes)
+    function renderMessages(ar) {
+      const activeThread = state.threads.find((th) => th.id === state.activeThreadId) || state.threads[0];
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
+          <!-- Left Sidebar: Contacts List -->
+          <div class="lg:col-span-4 bg-white rounded-3xl border border-rifqBorder p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h1 class="text-xl font-extrabold text-rifqText">${ar ? 'المحادثات' : 'Messages'}</h1>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rifqSageSoft text-rifqSage">FR_010</span>
+            </div>
+
+            <div class="space-y-2">
+              ${state.threads.map((th) => {
+                const isSelected = th.id === activeThread.id;
+                const lastVisible = [...th.messages].reverse().find((m) => !m.deleted);
+                let preview = ar ? 'لا توجد رسائل' : 'No messages yet';
+                if (lastVisible) {
+                  if (lastVisible.type === 'image') preview = ar ? '📷 صورة مرفقة' : '📷 Photo attachment';
+                  else if (lastVisible.type === 'audio') preview = ar ? `🎙️ رسالة صوتية (${lastVisible.duration || '0:03'})` : `🎙️ Voice note (${lastVisible.duration || '0:03'})`;
+                  else preview = ar ? (lastVisible.textAr || lastVisible.textEn) : (lastVisible.textEn || lastVisible.textAr);
+                }
+                return `
+                  <button onclick="selectChatThread('${th.id}')" class="w-full p-3.5 rounded-2xl text-start transition flex items-center gap-3 ${
+                    isSelected ? 'bg-rifqSage text-white shadow-xs' : 'bg-rifqBg hover:bg-rifqSageSoft/60 text-rifqText border border-rifqBorder/60'
+                  }">
+                    <span class="w-12 h-12 rounded-2xl ${isSelected ? 'bg-white/20' : 'bg-rifqTanSoft'} text-2xl flex items-center justify-center shrink-0">
+                      ${th.avatar}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-sm truncate">${escapeHtml(ar ? th.nameAr : th.nameEn)}</span>
+                        <span class="text-[11px] opacity-75 shrink-0">${lastVisible ? escapeHtml(lastVisible.time) : ''}</span>
+                      </div>
+                      <p class="text-xs truncate mt-0.5 ${isSelected ? 'text-white/85' : 'text-rifqMuted'}">${escapeHtml(preview)}</p>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Right Panel: Active Chat Thread with Delete, Photo Upload & Voice Recording -->
+          <div class="lg:col-span-8 bg-white rounded-3xl border border-rifqBorder p-4 sm:p-6 shadow-xs flex flex-col justify-between min-h-[540px]">
+            <!-- Chat Header -->
+            <div class="flex items-center justify-between border-b border-rifqBorder pb-3.5">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-rifqTanSoft text-2xl flex items-center justify-center">${activeThread.avatar}</span>
+                <div>
+                  <h2 class="font-extrabold text-base sm:text-lg text-rifqText">${escapeHtml(ar ? activeThread.nameAr : activeThread.nameEn)}</h2>
+                  <p class="text-xs text-rifqMuted">${escapeHtml(ar ? activeThread.roleAr : activeThread.roleEn)}</p>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-rifqSage bg-rifqSageSoft px-3 py-1 rounded-full">
+                ${ar ? 'متصل الآن' : 'Connected'}
+              </span>
+            </div>
+
+            <!-- Messages Stream -->
+            <div id="chatMessagesStream" class="flex-1 py-4 space-y-3 overflow-y-auto max-h-[380px] no-scrollbar">
+              ${activeThread.messages.map((msg) => {
+                const isMe = msg.sender === 'me';
+                if (msg.deleted) {
+                  return `
+                    <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+                      <div class="px-4 py-2 rounded-2xl text-xs italic bg-rifqBg text-rifqMuted border border-rifqBorder">
+                        🚫 ${ar ? 'تم حذف هذه الرسالة' : 'This message was deleted'}
+                      </div>
+                    </div>
+                  `;
+                }
+
+                let bodyHtml = '';
+                if (msg.type === 'image') {
+                  bodyHtml = `
+                    <div class="space-y-1.5">
+                      <img src="${msg.imageUrl}" alt="Sent photo" class="max-h-52 rounded-xl border border-black/10 object-cover" />
+                      ${msg.caption ? `<p class="text-xs">${escapeHtml(msg.caption)}</p>` : ''}
+                    </div>
+                  `;
+                } else if (msg.type === 'audio') {
+                  const isPlaying = uiTemp.playingAudioId === msg.id;
+                  bodyHtml = `
+                    <div class="flex items-center gap-3 min-w-[190px]">
+                      <button type="button" onclick="togglePlayVoice('${msg.id}')" class="w-9 h-9 rounded-full ${isMe ? 'bg-white text-rifqSage' : 'bg-rifqSage text-white'} flex items-center justify-center font-bold text-xs shrink-0">
+                        ${isPlaying ? '⏸' : '▶'}
+                      </button>
+                      <div class="flex-1">
+                        <div class="flex items-center gap-1 h-4">
+                          <span class="w-1 h-2 bg-current rounded-full opacity-70"></span>
+                          <span class="w-1 h-3.5 bg-current rounded-full"></span>
+                          <span class="w-1 h-2.5 bg-current rounded-full opacity-80"></span>
+                          <span class="w-1 h-4 bg-current rounded-full"></span>
+                          <span class="w-1 h-2 bg-current rounded-full opacity-70"></span>
+                          <span class="w-1 h-3 bg-current rounded-full"></span>
+                        </div>
+                        <span class="text-[11px] opacity-80 block mt-0.5">${ar ? 'رسالة صوتية' : 'Voice Note'} • ${escapeHtml(msg.duration || '0:03')}</span>
+                      </div>
+                    </div>
+                  `;
+                } else {
+                  const txt = ar ? (msg.textAr || msg.textEn) : (msg.textEn || msg.textAr);
+                  bodyHtml = `<p class="text-sm leading-relaxed">${escapeHtml(txt)}</p>`;
+                }
+
+                return `
+                  <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} gap-1">
+                    <div class="group relative max-w-[82%] sm:max-w-[72%] px-4 py-3 rounded-2xl ${
+                      isMe
+                        ? 'bg-rifqSage text-white rounded-ee-xs'
+                        : 'bg-rifqBg text-rifqText border border-rifqBorder rounded-es-xs'
+                    }">
+                      ${bodyHtml}
+                      <div class="flex items-center justify-between gap-3 mt-1.5 text-[10px] opacity-80">
+                        <span>${escapeHtml(msg.time)}</span>
+                        ${isMe ? `
+                          <button type="button" onclick="deleteSentMessage('${activeThread.id}', '${msg.id}')" class="px-2 py-0.5 rounded-md bg-black/15 hover:bg-rifqRed text-white font-bold transition flex items-center gap-1" title="${ar ? 'حذف الرسالة' : 'Delete message'}">
+                            <span>🗑️</span>
+                            <span>${ar ? 'حذف' : 'Delete'}</span>
+                          </button>
+                        ` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Composer Bar: Photo Upload + Voice Recording + Text Input -->
+            <div class="border-t border-rifqBorder pt-3.5">
+              ${uiTemp.isRecordingVoice ? `
+                <div class="flex items-center justify-between gap-3 bg-rifqRedSoft border border-rifqRed/30 rounded-2xl px-4 py-3">
+                  <div class="flex items-center gap-3">
+                    <span class="w-3 h-3 rounded-full bg-rifqRed animate-ping"></span>
+                    <span class="text-sm font-extrabold text-rifqRed">
+                      ${ar ? 'جاري تسجيل الصوت...' : 'Recording Voice...'} (${formatSeconds(uiTemp.recordingSeconds)})
+                    </span>
+                    <div class="hidden sm:flex items-center gap-1 h-6 text-rifqRed">
+                      <span class="w-1 bg-rifqRed rounded-full rec-bar"></span>
+                      <span class="w-1 bg-rifqRed rounded-full rec-bar" style="animation-delay:0.15s"></span>
+                      <span class="w-1 bg-rifqRed rounded-full rec-bar" style="animation-delay:0.3s"></span>
+                      <span class="w-1 bg-rifqRed rounded-full rec-bar" style="animation-delay:0.45s"></span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="stopVoiceRecording(false)" class="px-3.5 py-2 rounded-xl bg-white text-rifqText text-xs font-bold border border-rifqBorder">
+                      ${ar ? 'إلغاء' : 'Cancel'}
+                    </button>
+                    <button type="button" onclick="stopVoiceRecording(true)" class="px-4 py-2 rounded-xl bg-rifqSage text-white text-xs font-bold">
+                      ${ar ? 'إرسال الصوت ✓' : 'Send Voice ✓'}
+                    </button>
+                  </div>
+                </div>
+              ` : `
+                <form onsubmit="handleSendTextMessage(event)" class="flex items-center gap-2">
+                  <!-- Hidden Image File Picker -->
+                  <input id="chatImageFileInput" type="file" accept="image/*" class="hidden" onchange="handleSendImageFile(event)" />
+
+                  <!-- Send Photo Button -->
+                  <button type="button" onclick="document.getElementById('chatImageFileInput').click()" class="w-11 h-11 rounded-2xl bg-rifqTanSoft hover:bg-rifqTan/30 text-rifqText flex items-center justify-center text-lg shrink-0 transition" title="${ar ? 'إرسال صورة' : 'Send Image'}">
+                    📷
+                  </button>
+
+                  <!-- Record Voice Button -->
+                  <button type="button" onclick="startVoiceRecording()" class="w-11 h-11 rounded-2xl bg-rifqSageSoft hover:bg-rifqSage hover:text-white text-rifqSage flex items-center justify-center text-lg shrink-0 transition" title="${ar ? 'تسجيل رسالة صوتية' : 'Record Voice Message'}">
+                    🎙️
+                  </button>
+
+                  <!-- Text Input -->
+                  <input type="text" value="${escapeAttr(uiTemp.chatDraft)}" oninput="uiTemp.chatDraft = this.value" placeholder="${ar ? 'اكتب رسالتك هنا...' : 'Write your message here...'}" class="flex-1 px-4 py-3 rounded-2xl bg-rifqBg border border-rifqBorder focus:border-rifqSage outline-none text-sm" />
+
+                  <!-- Send Text Button -->
+                  <button type="submit" class="px-5 py-3 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white font-bold text-sm shrink-0 transition">
+                    ${ar ? 'إرسال' : 'Send'}
+                  </button>
+                </form>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 11. EMERGENCY SOS SCREEN (Alerts Family + Attending Doctor + Saudi Ambulance 997)
+    function renderSos(ar) {
+      const s = state.sosState.status;
+      const elderlyDisplay = getDisplayUserName();
+
+      const statusBannerText =
+        s === 'sending'
+          ? (ar ? 'جاري إرسال نداء الاستغاثة لجميع الجهات...' : 'Dispatching emergency alert to all responders...')
+          : s === 'dispatched'
+            ? (ar ? 'تم إرسال الاستغاثة بنجاح إلى الأسرة والطبيب والهلال الأحمر السعودي (997)!' : 'Emergency alert dispatched to Family, Dr. Ahmed & Saudi Ambulance (997)!')
+            : s === 'responding'
+              ? (ar ? 'تم تأكيد الاستلام! الأسرة والطبيب والإسعاف في حالة استجابة.' : 'Confirmed! Family, Doctor & Ambulance (997) are responding.')
+              : (ar
+                  ? 'سيتم إرسال طلب الطوارئ والموقع فوراً إلى جميع الجهات المسجلة: الأسرة، الطبيب المعالج، والإسعاف السعودي (997).'
+                  : 'Your emergency alert will be sent immediately to ALL registered contacts: Linked Family, Attending Doctor, and Saudi Ambulance (997).');
+
+      return `
+        <div class="flex-1 flex flex-col items-center justify-center py-4">
+          <div class="w-full max-w-4xl bg-rifqRedSoft/75 rounded-3xl border border-rifqRed/25 p-6 sm:p-10 shadow-sm space-y-7">
+            <!-- Top SOS Circle & Main Trigger -->
+            <div class="text-center space-y-4">
+              <div class="relative w-36 h-36 mx-auto flex items-center justify-center">
+                <span class="sos-pulse absolute inset-0 rounded-full bg-rifqRed/25"></span>
+                <button onclick="triggerAllEmergencyContacts()" class="relative z-10 w-28 h-28 rounded-full bg-rifqRed hover:bg-rifqRedDark text-white flex flex-col items-center justify-center shadow-lg transition transform active:scale-95">
+                  <span class="text-3xl leading-none">📞</span>
+                  <span class="text-xl font-extrabold tracking-wider mt-1">SOS</span>
+                </button>
+              </div>
+
+              <div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-rifqRed">
+                  ${ar ? 'طلب طوارئ شامل' : 'Emergency Request'}
+                </h1>
+                <p class="text-sm sm:text-base font-medium text-rifqText/85 max-w-2xl mx-auto mt-2">
+                  ${statusBannerText}
+                </p>
+                ${state.sosState.timestamp ? `
+                  <p class="text-xs font-bold text-rifqRed mt-1">
+                    ${ar ? `المستفيد: ${escapeHtml(elderlyDisplay)} • وقت البلاغ: ${state.sosState.timestamp}` : `Elderly User: ${escapeHtml(elderlyDisplay)} • Logged at ${state.sosState.timestamp}`}
+                  </p>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- 3 Simultaneous Emergency Recipients Cards: Family, Doctor, Saudi Ambulance 997 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- 1. Linked Family -->
+              <div class="bg-white rounded-2xl border border-rifqBorder p-5 space-y-2 shadow-2xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-2xl">👨‍👩‍👧‍👦</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${s !== 'idle' ? 'bg-rifqSageSoft text-rifqSage' : 'bg-rifqBg text-rifqMuted'}">
+                    ${s === 'idle' ? (ar ? 'جاهز' : 'Ready') : (ar ? 'تم الإبلاغ ✓' : 'Alerted ✓')}
+                  </span>
+                </div>
+                <h3 class="font-extrabold text-base text-rifqText">${ar ? 'أفراد الأسرة المرتبطون' : 'Linked Family Members'}</h3>
+                <p class="text-xs text-rifqMuted">${ar ? 'إشعار فوري عالي الأولوية + اتصال' : 'High-priority push alert & location'}</p>
+              </div>
+
+              <!-- 2. Attending Doctor -->
+              <div class="bg-white rounded-2xl border border-rifqBorder p-5 space-y-2 shadow-2xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-2xl">🩺</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${s !== 'idle' ? 'bg-rifqSageSoft text-rifqSage' : 'bg-rifqBg text-rifqMuted'}">
+                    ${s === 'idle' ? (ar ? 'جاهز' : 'Ready') : (ar ? 'تم الإبلاغ ✓' : 'Alerted ✓')}
+                  </span>
+                </div>
+                <h3 class="font-extrabold text-base text-rifqText">${ar ? 'الطبيب المعالج (د. أحمد)' : 'Attending Doctor (Dr. Ahmed)'}</h3>
+                <p class="text-xs text-rifqMuted">${ar ? 'إرسال الملف الصحي وتنبيه الطوارئ' : 'Medical profile & emergency dispatch'}</p>
+              </div>
+
+              <!-- 3. Saudi Ambulance 997 -->
+              <div class="bg-white rounded-2xl border-2 border-rifqRed/35 p-5 space-y-2 shadow-2xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-2xl">🚑</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${s !== 'idle' ? 'bg-rifqRed text-white' : 'bg-rifqRedSoft text-rifqRed'}">
+                    ${s === 'idle' ? '997' : (ar ? 'تم الاتصال / الإبلاغ 997 ✓' : 'Dispatched 997 ✓')}
+                  </span>
+                </div>
+                <h3 class="font-extrabold text-base text-rifqText">${ar ? 'الإسعاف السعودي (الهلال الأحمر 997)' : 'Saudi Ambulance (Red Crescent 997)'}</h3>
+                <div class="pt-1">
+                  <a href="tel:997" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-rifqRed hover:underline">
+                    <span>📞</span>
+                    <span>${ar ? 'اتصال مباشر برقم 997' : 'Direct Call 997'}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <button onclick="triggerAllEmergencyContacts()" class="w-full sm:w-auto px-9 py-4 rounded-2xl bg-rifqRed hover:bg-rifqRedDark text-white font-extrabold text-base shadow-md transition">
+                ${s === 'idle'
+                  ? (ar ? '🆘 إرسال طلب الطوارئ للجميع الآن' : '🆘 Send Request to All Contacts')
+                  : (ar ? '🔄 إعادة إرسال / تحديث الحالة' : '🔄 Resend / Update Status')}
+              </button>
+
+              ${s !== 'idle' ? `
+                <button onclick="resetSosState()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-rifqBg text-rifqText border border-rifqBorder font-bold text-sm transition">
+                  ${ar ? 'إلغاء حالة الطوارئ' : 'Reset Emergency'}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 12. FAMILY DASHBOARD SCREEN (Shows user's entered name + health/meds/activity/settings)
+    function renderFamilyDashboard(ar) {
+      const elderlyDisplay = getDisplayUserName();
+      const takenCount = state.medications.filter((m) => m.taken).length;
+      const doneTasks = state.tasks.filter((t) => t.done).length;
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-white rounded-3xl border border-rifqBorder p-6 sm:p-7 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span class="w-16 h-16 rounded-2xl bg-rifqTanSoft text-3xl flex items-center justify-center shrink-0">👵🏽</span>
+              <div>
+                <span class="px-3 py-0.5 rounded-full text-xs font-bold bg-rifqSageSoft text-rifqSage">${ar ? 'لوحة متابعة الأسرة' : 'Family Dashboard'}</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-rifqText mt-1">${escapeHtml(elderlyDisplay)}</h1>
+                <p class="text-xs sm:text-sm text-rifqMuted">${ar ? 'عضو كبير السن • مرتبط مع الأسرة والطبيب' : 'Elderly Member • Linked with Family & Doctor'}</p>
+              </div>
+            </div>
+
+            <button onclick="navigateTo('home')" class="px-5 py-3 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white text-sm font-bold transition">
+              ${ar ? 'الانتقال لواجهة كبير السن ←' : 'Switch to Elderly View →'}
+            </button>
+          </div>
+
+          <!-- 4 Family Overview Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-3xl border border-rifqBorder p-6 space-y-3 shadow-2xs">
+              <span class="w-12 h-12 rounded-2xl bg-rifqSageSoft text-2xl flex items-center justify-center">💚</span>
+              <h2 class="text-lg font-extrabold text-rifqText">${ar ? 'الحالة الصحية' : 'Health Status'}</h2>
+              <p class="text-sm text-rifqSage font-bold">${ar ? 'مستقرة وجيدة' : 'Stable & Good'}</p>
+              <p class="text-xs text-rifqMuted">${ar ? 'آخر تحديث اليوم صباحاً' : 'Last checked this morning'}</p>
+            </div>
+
+            <div onclick="navigateTo('medications')" class="cursor-pointer bg-white hover:border-rifqSage/50 rounded-3xl border border-rifqBorder p-6 space-y-3 shadow-2xs transition">
+              <span class="w-12 h-12 rounded-2xl bg-rifqTanSoft text-2xl flex items-center justify-center">💊</span>
+              <h2 class="text-lg font-extrabold text-rifqText">${ar ? 'ملخص الأدوية' : 'Medications Overview'}</h2>
+              <p class="text-sm text-rifqText font-bold">${takenCount} / ${state.medications.length} ${ar ? 'جرعات مؤكدة' : 'Doses Confirmed'}</p>
+              <p class="text-xs text-rifqSage font-semibold">${ar ? 'إدارة الأدوية ←' : 'Manage Medications →'}</p>
+            </div>
+
+            <div onclick="navigateTo('tasks')" class="cursor-pointer bg-white hover:border-rifqSage/50 rounded-3xl border border-rifqBorder p-6 space-y-3 shadow-2xs transition">
+              <span class="w-12 h-12 rounded-2xl bg-rifqSageSoft text-2xl flex items-center justify-center">📊</span>
+              <h2 class="text-lg font-extrabold text-rifqText">${ar ? 'تقرير النشاط' : 'Activity Report'}</h2>
+              <p class="text-sm text-rifqText font-bold">${doneTasks} / ${state.tasks.length} ${ar ? 'مهام مكتملة' : 'Tasks Completed'}</p>
+              <p class="text-xs text-rifqSage font-semibold">${ar ? 'عرض المهام ←' : 'View Tasks →'}</p>
+            </div>
+
+            <div onclick="navigateTo('settings')" class="cursor-pointer bg-white hover:border-rifqSage/50 rounded-3xl border border-rifqBorder p-6 space-y-3 shadow-2xs transition">
+              <span class="w-12 h-12 rounded-2xl bg-rifqTanSoft text-2xl flex items-center justify-center">⚙️</span>
+              <h2 class="text-lg font-extrabold text-rifqText">${ar ? 'الإعدادات' : 'Settings'}</h2>
+              <p class="text-sm text-rifqMuted">${ar ? 'تعديل الاسم واللغة والتنبيهات' : 'Edit name, language & alerts'}</p>
+              <p class="text-xs text-rifqSage font-semibold">${ar ? 'فتح الإعدادات ←' : 'Open Settings →'}</p>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button onclick="openFamilyDetailsModal()" class="px-6 py-3.5 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white font-bold text-sm shadow-sm transition">
+              ${ar ? 'عرض التفاصيل الكاملة ←' : 'View Full Details →'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 13. SETTINGS SCREEN (Fully Functional — Language, Name Edit, Accessibility, Emergency & Notifications)
+    function renderSettings(ar) {
+      return `
+        <div class="max-w-4xl mx-auto w-full space-y-6">
+          <div class="bg-white rounded-3xl border border-rifqBorder p-6 sm:p-7 shadow-xs flex items-center justify-between">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-rifqText">${ar ? 'إعدادات التطبيق' : 'Application Settings'}</h1>
+              <p class="text-sm text-rifqMuted mt-1">${ar ? 'تخصيص الملف الشخصي، اللغة، حجم الخط، وإعدادات الطوارئ والتنبيهات' : 'Customize profile name, language, accessibility, emergency contacts & notifications'}</p>
+            </div>
+            <span class="text-3xl">⚙️</span>
+          </div>
+
+          <!-- 1. Profile & Dynamic User Name -->
+          <div class="bg-white rounded-3xl border border-rifqBorder p-6 shadow-xs space-y-4">
+            <h2 class="text-lg font-extrabold text-rifqSage">👤 ${ar ? 'بيانات المستفيد (كبير السن)' : 'Elderly User Profile'}</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-rifqText mb-1">${ar ? 'الاسم المعروض في التطبيق' : 'Display Name Across App'}</label>
+                <input id="settingsNameInput" type="text" value="${escapeAttr(state.userName)}" placeholder="${ar ? 'أدخل الاسم هنا...' : 'Enter name here...'}" class="w-full px-4 py-3 rounded-2xl bg-rifqBg border border-rifqBorder text-sm outline-none focus:border-rifqSage" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-rifqText mb-1">${ar ? 'رقم الجوال' : 'Phone Number'}</label>
+                <input id="settingsPhoneInput" type="tel" value="${escapeAttr(state.userPhone)}" placeholder="05xxxxxxxx" class="w-full px-4 py-3 rounded-2xl bg-rifqBg border border-rifqBorder text-sm outline-none focus:border-rifqSage" />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button onclick="saveSettingsProfile()" class="px-6 py-2.5 rounded-2xl bg-rifqSage hover:bg-rifqSageDark text-white text-sm font-bold transition">
+                ${ar ? 'حفظ التغييرات' : 'Save Profile Changes'}
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Language & Accessibility (NFR_008, NFR_010) -->
+          <div class="bg-white rounded-3xl border border-rifqBorder p-6 shadow-xs space-y-4">
+            <h2 class="text-lg font-extrabold text-rifqSage">🌐 ${ar ? 'اللغة وسهولة الوصول (WCAG)' : 'Language & Accessibility'}</h2>
+
+            <!-- Language Toggle -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2 border-b border-rifqBorder/60">
+              <div>
+                <div class="font-bold text-sm text-rifqText">${ar ? 'لغة الواجهة' : 'Interface Language'}</div>
+                <div class="text-xs text-rifqMuted">${ar ? 'التبديل الفوري بين العربية (RTL) والإنجليزية (LTR)' : 'Switch between English (LTR) and Arabic (RTL)'}</div>
+              </div>
+              <div class="inline-flex rounded-2xl bg-rifqBg p-1 border border-rifqBorder">
+                <button onclick="setLanguage('en')" class="px-4 py-2 rounded-xl text-xs font-bold ${!ar ? 'bg-rifqSage text-white' : 'text-rifqText'}">English</button>
+                <button onclick="setLanguage('ar')" class="px-4 py-2 rounded-xl text-xs font-bold ${ar ? 'bg-rifqSage text-white' : 'text-rifqText'}">العربية</button>
+              </div>
+            </div>
+
+            <!-- Font Size -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2 border-b border-rifqBorder/60">
+              <div>
+                <div class="font-bold text-sm text-rifqText">${ar ? 'حجم الخط لكبار السن' : 'Text Size for Elderly Readability'}</div>
+                <div class="text-xs text-rifqMuted">${ar ? 'تكبير النصوص لسهولة القراءة' : 'Increase text scale across all screens'}</div>
+              </div>
+              <div class="inline-flex rounded-2xl bg-rifqBg p-1 border border-rifqBorder gap-1">
+                <button onclick="setFontSize('normal')" class="px-3.5 py-2 rounded-xl text-xs font-bold ${state.fontSize === 'normal' ? 'bg-rifqSage text-white' : 'text-rifqText'}">${ar ? 'عادي' : 'Normal'}</button>
+                <button onclick="setFontSize('large')" class="px-3.5 py-2 rounded-xl text-xs font-bold ${state.fontSize === 'large' ? 'bg-rifqSage text-white' : 'text-rifqText'}">${ar ? 'كبير' : 'Large'}</button>
+                <button onclick="setFontSize('xlarge')" class="px-3.5 py-2 rounded-xl text-xs font-bold ${state.fontSize === 'xlarge' ? 'bg-rifqSage text-white' : 'text-rifqText'}">${ar ? 'كبير جداً' : 'Extra Large'}</button>
+              </div>
+            </div>
+
+            <!-- High Contrast & Voice Readout -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <label class="flex items-center justify-between p-3.5 rounded-2xl bg-rifqBg border border-rifqBorder cursor-pointer">
+                <span class="text-sm font-bold text-rifqText">${ar ? 'تباين ألوان عالٍ' : 'High Contrast Mode'}</span>
+                <input type="checkbox" ${state.highContrast ? 'checked' : ''} onchange="state.highContrast = this.checked; saveState(); renderApp()" class="w-5 h-5 accent-rifqSage" />
+              </label>
+
+              <label class="flex items-center justify-between p-3.5 rounded-2xl bg-rifqBg border border-rifqBorder cursor-pointer">
+                <span class="text-sm font-bold text-rifqText">${ar ? 'النطق الصوتي للتنبيهات' : 'Voice Readout of Alerts'}</span>
+                <input type="checkbox" ${state.voiceReadout ? 'checked' : ''} onchange="state.voiceReadout = this.checked; saveState()" class="w-5 h-5 accent-rifqSage" />
+              </label>
+            </div>
+          </div>
+
+          <!-- 3. Notifications & Emergency Recipients -->
+          <div class="bg-white rounded-3xl border border-rifqBorder p-6 shadow-xs space-y-3">
+            <h2 class="text-lg font-extrabold text-rifqSage">🔔 ${ar ? 'التنبيهات وجهات الطوارئ' : 'Notifications & Emergency Dispatch'}</h2>
+            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-rifqBg border border-rifqBorder cursor-pointer">
+              <span class="text-sm font-bold text-rifqText">${ar ? 'تذكير مواعيد الأدوية' : 'Medication Reminders'}</span>
+              <input type="checkbox" ${state.notifyMeds ? 'checked' : ''} onchange="state.notifyMeds = this.checked; saveState()" class="w-5 h-5 accent-rifqSage" />
+            </label>
+            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-rifqBg border border-rifqBorder cursor-pointer">
+              <span class="text-sm font-bold text-rifqText">${ar ? 'إشعار الأسرة عند عدم تأكيد الجرعة' : 'Alert Family on Unconfirmed Dose'}</span>
+              <input type="checkbox" ${state.notifyFamilyMissed ? 'checked' : ''} onchange="state.notifyFamilyMissed = this.checked; saveState()" class="w-5 h-5 accent-rifqSage" />
+            </label>
+            <div class="p-3.5 rounded-2xl bg-rifqRedSoft/60 border border-rifqRed/20 flex items-center justify-between">
+              <span class="text-sm font-bold text-rifqRed">${ar ? 'جهات الطوارئ المفعّلة: الأسرة + الطبيب + الإسعاف السعودي 997' : 'Active SOS Targets: Family + Doctor + Saudi Ambulance 997'}</span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rifqRed text-white">ACTIVE</span>
+            </div>
+          </div>
+
+          <!-- 4. Privacy Policy (PDPL) & Logout -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="openPrivacyModal()" class="px-5 py-3 rounded-2xl bg-white hover:bg-rifqSageSoft text-rifqText border border-rifqBorder text-sm font-bold transition">
+              🛡️ ${ar ? 'سياسة الخصوصية وحماية البيانات (PDPL)' : 'Privacy Policy (Saudi PDPL)'}
+            </button>
+            <button onclick="logoutUser()" class="px-6 py-3 rounded-2xl bg-rifqRedSoft hover:bg-rifqRed text-rifqRed hover:text-white text-sm font-bold transition">
+              🚪 ${ar ? 'تسجيل الخروج' : 'Log Out'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       EVENT HANDLERS & INTERACTIVE ACTIONS
+       ========================================================================= */
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      if (uiTemp.loginName && uiTemp.loginName.trim()) {
+        state.userName = uiTemp.loginName.trim();
+      }
+      if (uiTemp.loginIdentifier && uiTemp.loginIdentifier.trim()) {
+        state.userPhone = uiTemp.loginIdentifier.trim();
+      }
+      saveState();
+      showToast(`Welcome back, ${getDisplayUserName()}!`, `مرحباً بعودتك يا ${getDisplayUserName()}!`);
+      navigateTo('home');
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      state.userName = (uiTemp.regName || '').trim();
+      state.userPhone = (uiTemp.regPhone || '').trim();
+      state.userEmail = (uiTemp.regEmail || '').trim();
+      saveState();
+      showToast('Account created! Please verify OTP.', 'تم إنشاء الحساب! يرجى إدخال رمز التحقق.');
+      navigateTo('otp');
+    }
+
+    function handleOtpBox(idx, val) {
+      const clean = val.replace(/\D/g, '').slice(0, 1);
+      uiTemp.otp[idx] = clean;
+      if (clean && idx < 3) {
+        const nextBox = document.getElementById(`otpBox_${idx + 1}`);
+        if (nextBox) nextBox.focus();
+      }
+    }
+
+    function verifyOtpAndEnter() {
+      showToast('Phone verified successfully!', 'تم التحقق من رقم الجوال بنجاح!');
+      navigateTo('home');
+    }
+
+    function saveQuickName() {
+      const inp = document.getElementById('quickNameInput');
+      if (inp && inp.value.trim()) {
+        state.userName = inp.value.trim();
+        saveState();
+        showToast(`Saved name: ${state.userName}`, `تم حفظ الاسم: ${state.userName}`);
+        renderApp();
+      }
+    }
+
+    function saveSettingsProfile() {
+      const nameEl = document.getElementById('settingsNameInput');
+      const phoneEl = document.getElementById('settingsPhoneInput');
+      if (nameEl) state.userName = nameEl.value.trim();
+      if (phoneEl) state.userPhone = phoneEl.value.trim();
+      saveState();
+      showToast('Profile settings saved!', 'تم حفظ بيانات الملف الشخصي بنجاح!');
+      renderApp();
+    }
+
+    function setFontSize(sz) {
+      state.fontSize = sz;
+      saveState();
+      renderApp();
+    }
+
+    function logoutUser() {
+      state.userName = '';
+      state.userPhone = '';
+      state.userEmail = '';
+      uiTemp.loginName = '';
+      uiTemp.regName = '';
+      saveState();
+      showToast('Logged out successfully', 'تم تسجيل الخروج بنجاح');
+      navigateTo('login');
+    }
+
+    // Medications CRUD (Add & Delete)
+    function handleNewMedPhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uiTemp.newMedPhoto = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAddMedication(e) {
+      e.preventDefault();
+      const name = uiTemp.newMedName.trim();
+      const dosage = uiTemp.newMedDosage.trim();
+      if (!name || !dosage) return;
+
+      state.medications.push({
+        id: 'med_' + Date.now(),
+        name,
+        dosage,
+        time: uiTemp.newMedTime || '08:00',
+        photo: uiTemp.newMedPhoto || null,
+        taken: false
+      });
+
+      uiTemp.newMedName = '';
+      uiTemp.newMedDosage = '';
+      uiTemp.newMedPhoto = null;
+      uiTemp.showAddMedModal = false;
+      saveState();
+      showToast('Medication added to schedule!', 'تمت إضافة الدواء إلى الجدول بنجاح!');
+      renderApp();
+    }
+
+    function deleteMedication(id) {
+      state.medications = state.medications.filter((m) => m.id !== id);
+      saveState();
+      showToast('Medication deleted', 'تم حذف الدواء من القائمة', '🗑️');
+      renderApp();
+    }
+
+    function toggleMedicationTaken(id) {
+      const m = state.medications.find((item) => item.id === id);
+      if (m) {
+        m.taken = !m.taken;
+        saveState();
+        if (m.taken) {
+          showToast('Dose confirmed as Taken!', 'تم تأكيد تناول الجرعة بنجاح!');
+        }
+        renderApp();
+      }
+    }
+
+    function markAllMedsTaken() {
+      state.medications.forEach((m) => { m.taken = true; });
+      saveState();
+      showToast('All medications marked as taken!', 'تم تأكيد تناول جميع أدوية اليوم!');
+      renderApp();
+    }
+
+    function triggerSingleMedAlert(id) {
+      state.activeAlertMedId = id;
+      navigateTo('alert');
+    }
+
+    function confirmAlertIntake(id) {
+      if (id) {
+        const m = state.medications.find((item) => item.id === id);
+        if (m) m.taken = true;
+      }
+      saveState();
+      showToast('Intake confirmed & family notified!', 'تم تأكيد الجرعة وإشعار الأسرة!');
+      navigateTo('medications');
+    }
+
+    function speakMedicationAlert(medName) {
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(
+          state.lang === 'ar'
+            ? `تنبيه موعد الدواء. حان وقت تناول ${medName}`
+            : `Medication alert. Time to take ${medName}`
+        );
+        utter.lang = state.lang === 'ar' ? 'ar-SA' : 'en-US';
+        window.speechSynthesis.speak(utter);
+      }
+      showToast('Playing voice alert readout...', 'جاري قراءة التنبيه صوتياً...', '🔊');
+    }
+
+    // Appointments CRUD
+    function handleAddAppointment(e) {
+      e.preventDefault();
+      const title = uiTemp.newApptTitle.trim();
+      const place = uiTemp.newApptPlace.trim();
+      if (!title || !place) return;
+
+      state.appointments.unshift({
+        id: 'appt_' + Date.now(),
+        titleEn: title,
+        titleAr: title,
+        doctorEn: uiTemp.newApptDoctor.trim() || 'Dr. Ahmed',
+        doctorAr: uiTemp.newApptDoctor.trim() || 'د. أحمد',
+        placeEn: place,
+        placeAr: place,
+        date: uiTemp.newApptDate || '2026-11-02',
+        time: uiTemp.newApptTime || '10:30 AM',
+        notesEn: uiTemp.newApptNotes.trim(),
+        notesAr: uiTemp.newApptNotes.trim()
+      });
+
+      uiTemp.newApptTitle = '';
+      uiTemp.newApptDoctor = '';
+      uiTemp.newApptPlace = '';
+      uiTemp.newApptNotes = '';
+      uiTemp.showAddApptModal = false;
+      saveState();
+      showToast('Appointment scheduled!', 'تمت إضافة الموعد بنجاح!');
+      renderApp();
+    }
+
+    function deleteAppointment(id) {
+      state.appointments = state.appointments.filter((a) => a.id !== id);
+      saveState();
+      showToast('Appointment deleted', 'تم حذف الموعد', '🗑️');
+      renderApp();
+    }
+
+    // Tasks CRUD
+    function handleAddTask(e) {
+      e.preventDefault();
+      const txt = uiTemp.newTaskInput.trim();
+      if (!txt) return;
+      state.tasks.push({
+        id: 'task_' + Date.now(),
+        titleEn: txt,
+        titleAr: txt,
+        done: false
+      });
+      uiTemp.newTaskInput = '';
+      saveState();
+      renderApp();
+    }
+
+    function toggleTaskItem(id) {
+      const t = state.tasks.find((item) => item.id === id);
+      if (t) {
+        t.done = !t.done;
+        saveState();
+        renderApp();
+      }
+    }
+
+    function deleteTaskItem(id) {
+      state.tasks = state.tasks.filter((t) => t.id !== id);
+      saveState();
+      renderApp();
+    }
+
+    // Chat Messages (Delete after send, Send Images, Record & Play Voice)
+    function selectChatThread(threadId) {
+      if (uiTemp.isRecordingVoice) stopVoiceRecording(false);
+      state.activeThreadId = threadId;
+      saveState();
+      renderApp();
+    }
+
+    function getCurrentTimeLabel() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function handleSendTextMessage(e) {
+      e.preventDefault();
+      const text = uiTemp.chatDraft.trim();
+      if (!text) return;
+      const th = state.threads.find((t) => t.id === state.activeThreadId);
+      if (!th) return;
+
+      th.messages.push({
+        id: 'msg_' + Date.now(),
+        sender: 'me',
+        type: 'text',
+        textEn: text,
+        textAr: text,
+        time: getCurrentTimeLabel(),
+        deleted: false
+      });
+
+      uiTemp.chatDraft = '';
+      saveState();
+      renderApp();
+    }
+
+    function handleSendImageFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const th = state.threads.find((t) => t.id === state.activeThreadId);
+        if (!th) return;
+        th.messages.push({
+          id: 'msg_img_' + Date.now(),
+          sender: 'me',
+          type: 'image',
+          imageUrl: reader.result,
+          caption: file.name,
+          time: getCurrentTimeLabel(),
+          deleted: false
+        });
+        saveState();
+        showToast('Photo sent!', 'تم إرسال الصورة بنجاح!', '📷');
+        renderApp();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function deleteSentMessage(threadId, msgId) {
+      const th = state.threads.find((t) => t.id === threadId);
+      if (!th) return;
+      const msg = th.messages.find((m) => m.id === msgId);
+      if (msg && msg.sender === 'me') {
+        msg.deleted = true;
+        saveState();
+        showToast('Message deleted', 'تم حذف الرسالة بنجاح', '🗑️');
+        renderApp();
+      }
+    }
+
+    async function startVoiceRecording() {
+      if (uiTemp.isRecordingVoice) return;
+      uiTemp.isRecordingVoice = true;
+      uiTemp.recordingSeconds = 0;
+      uiTemp.recordedChunks = [];
+      renderApp();
+
+      uiTemp.recordingTimer = setInterval(() => {
+        uiTemp.recordingSeconds += 1;
+        renderApp();
+      }, 1000);
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mr = new MediaRecorder(stream);
+          uiTemp.mediaRecorder = mr;
+          mr.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) uiTemp.recordedChunks.push(ev.data);
+          };
+          mr.onstop = () => {
+            stream.getTracks().forEach((tr) => tr.stop());
+          };
+          mr.start();
+        }
+      } catch (err) {
+        // Fallback timer still allows sending simulated voice note if mic permission is blocked
+      }
+    }
+
+    function stopVoiceRecording(shouldSend) {
+      clearInterval(uiTemp.recordingTimer);
+      const durationStr = formatSeconds(Math.max(1, uiTemp.recordingSeconds));
+      uiTemp.isRecordingVoice = false;
+      uiTemp.recordingSeconds = 0;
+
+      const finalizeMessage = (audioUrl = null) => {
+        if (shouldSend) {
+          const th = state.threads.find((t) => t.id === state.activeThreadId);
+          if (th) {
+            th.messages.push({
+              id: 'msg_aud_' + Date.now(),
+              sender: 'me',
+              type: 'audio',
+              audioUrl,
+              duration: durationStr,
+              time: getCurrentTimeLabel(),
+              deleted: false
+            });
+            saveState();
+            showToast('Voice message sent!', 'تم إرسال الرسالة الصوتية!', '🎙️');
+          }
+        }
+        renderApp();
+      };
+
+      if (uiTemp.mediaRecorder && uiTemp.mediaRecorder.state !== 'inactive') {
+        const mr = uiTemp.mediaRecorder;
+        mr.onstop = () => {
+          const blob = new Blob(uiTemp.recordedChunks, { type: 'audio/webm' });
+          const reader = new FileReader();
+          reader.onloadend = () => finalizeMessage(reader.result);
+          reader.readAsDataURL(blob);
+        };
+        mr.stop();
+        uiTemp.mediaRecorder = null;
+      } else {
+        finalizeMessage(null);
+      }
+    }
+
+    function togglePlayVoice(msgId) {
+      if (uiTemp.playingAudioId === msgId) {
+        if (uiTemp.activeAudioEl) uiTemp.activeAudioEl.pause();
+        uiTemp.playingAudioId = null;
+        renderApp();
+        return;
+      }
+
+      const th = state.threads.find((t) => t.id === state.activeThreadId);
+      const msg = th ? th.messages.find((m) => m.id === msgId) : null;
+      if (!msg) return;
+
+      uiTemp.playingAudioId = msgId;
+      renderApp();
+
+      if (msg.audioUrl) {
+        const audio = new Audio(msg.audioUrl);
+        uiTemp.activeAudioEl = audio;
+        audio.onended = () => {
+          uiTemp.playingAudioId = null;
+          renderApp();
+        };
+        audio.play().catch(() => {});
+      } else {
+        setTimeout(() => {
+          if (uiTemp.playingAudioId === msgId) {
+            uiTemp.playingAudioId = null;
+            renderApp();
+          }
+        }, 2500);
+      }
+    }
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // Emergency SOS to Family + Attending Doctor + Saudi Ambulance (997)
+    function triggerAllEmergencyContacts() {
+      state.sosState.status = 'sending';
+      state.sosState.requestId = 'SOS-' + Math.floor(100000 + Math.random() * 900000);
+      state.sosState.timestamp = getCurrentTimeLabel();
+      renderApp();
+
+      setTimeout(() => {
+        state.sosState.status = 'dispatched';
+        showToast(
+          'Emergency sent to Family, Dr. Ahmed & Saudi Ambulance (997)!',
+          'تم إرسال نداء الطوارئ للأسرة والطبيب والإسعاف السعودي 997!',
+          '🆘'
+        );
+        renderApp();
+      }, 700);
+
+      setTimeout(() => {
+        if (state.sosState.status === 'dispatched') {
+          state.sosState.status = 'responding';
+          renderApp();
+        }
+      }, 2400);
+    }
+
+    function resetSosState() {
+      state.sosState.status = 'idle';
+      state.sosState.requestId = null;
+      state.sosState.timestamp = null;
+      renderApp();
+    }
+
+    // Modals (Family Full Details & PDPL Privacy Policy)
+    function openFamilyDetailsModal() {
+      const ar = state.lang === 'ar';
+      const card = document.getElementById('appModalCard');
+      card.innerHTML = `
+        <div class="flex items-center justify-between border-b border-rifqBorder pb-3">
+          <h3 class="text-xl font-extrabold text-rifqText">${ar ? `التقرير التفصيلي — ${escapeHtml(getDisplayUserName())}` : `Detailed Report — ${escapeHtml(getDisplayUserName())}`}</h3>
+          <button onclick="closeAppModal()" class="w-9 h-9 rounded-full bg-rifqBg font-bold">✕</button>
+        </div>
+        <div class="space-y-3 text-sm text-rifqText">
+          <div class="p-3.5 rounded-2xl bg-rifqSageSoft/60">
+            <strong>${ar ? 'الأدوية المسجلة:' : 'Scheduled Medications:'}</strong> ${state.medications.length}
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rifqTanSoft/60">
+            <strong>${ar ? 'المواعيد القادمة:' : 'Upcoming Appointments:'}</strong> ${state.appointments.length}
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rifqRedSoft/60">
+            <strong>${ar ? 'جهات الطوارئ المرتبطة:' : 'Emergency Escalation Targets:'}</strong>
+            ${ar ? 'الأسرة المرتبطة + د. أحمد + الهلال الأحمر السعودي (997)' : 'Linked Family + Dr. Ahmed + Saudi Red Crescent (997)'}
+          </div>
+        </div>
+        <div class="flex justify-end pt-2">
+          <button onclick="closeAppModal()" class="px-6 py-2.5 rounded-2xl bg-rifqSage text-white font-bold text-sm">${ar ? 'إغلاق' : 'Close'}</button>
+        </div>
+      `;
+      document.getElementById('appModal').classList.remove('hidden');
+      document.getElementById('appModal').classList.add('flex');
+    }
+
+    function openPrivacyModal() {
+      const ar = state.lang === 'ar';
+      const card = document.getElementById('appModalCard');
+      card.innerHTML = `
+        <div class="flex items-center justify-between border-b border-rifqBorder pb-3">
+          <h3 class="text-xl font-extrabold text-rifqText">${ar ? 'سياسة الخصوصية (نظام PDPL السعودي)' : 'Privacy Policy (Saudi PDPL)'}</h3>
+          <button onclick="closeAppModal()" class="w-9 h-9 rounded-full bg-rifqBg font-bold">✕</button>
+        </div>
+        <p class="text-sm text-rifqMuted leading-relaxed">
+          ${ar
+            ? 'يلتزم تطبيق رفق بنظام حماية البيانات الشخصية في المملكة العربية السعودية (PDPL). تقتصر صلاحية الوصول إلى بيانات الأدوية والمواعيد والمهام على كبير السن وأفراد الأسرة المعتمدين فقط، مع تشفير كامل للاتصالات.'
+            : 'Rifq complies with the Kingdom of Saudi Arabia Personal Data Protection Law (PDPL). Medication, appointment, and task records are accessible strictly to the elderly user and approved linked contacts over TLS encryption.'}
+        </p>
+        <div class="flex justify-end pt-2">
+          <button onclick="closeAppModal()" class="px-6 py-2.5 rounded-2xl bg-rifqSage text-white font-bold text-sm">${ar ? 'موافق' : 'Understood'}</button>
+        </div>
+      `;
+      document.getElementById('appModal').classList.remove('hidden');
+      document.getElementById('appModal').classList.add('flex');
+    }
+
+    function closeAppModal() {
+      const modal = document.getElementById('appModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeModalBackdrop(e) {
+      if (e.target.id === 'appModal') closeAppModal();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
